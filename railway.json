@@ -1,0 +1,9 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "buildCommand": "npm --prefix server install && npm --prefix client install && npm --prefix client run build"
+  },
+  "deploy": {
+    "startCommand": "npm start"
+  }
+}
