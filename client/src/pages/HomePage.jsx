@@ -29,6 +29,7 @@ import {
   whyChoosePjs
 } from '../data/siteContent';
 import ProductModal from '../components/ProductModal';
+import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 
 const serviceIcons = [Wrench, Settings2, SearchCheck, HardHat, Droplets];
 const industryIcons = [Flame, Factory, Building2, Zap, Waves, Settings2];
@@ -138,6 +139,13 @@ export default function HomePage() {
               <div style={{ fontSize: '14px', color: '#cbd5e1', marginTop: '4px' }}>{stat.label}</div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* AUTHORIZED PARTNER BANNER */}
+      <section style={{ padding: '36px 0 0' }}>
+        <div className="container">
+          <PlidcoPartnerBanner />
         </div>
       </section>
 

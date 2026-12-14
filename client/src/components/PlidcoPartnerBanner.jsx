@@ -1,0 +1,144 @@
+import { ExternalLink } from 'lucide-react';
+import { companyInfo } from '../data/siteContent';
+
+export default function PlidcoPartnerBanner({ compact = false }) {
+  const href = companyInfo.plidcoResourcesUrl;
+
+  if (compact) {
+    return (
+      <div style={{ marginTop: '16px', display: 'grid', gap: '8px' }}>
+        <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#F97316' }}>
+          Official Product &amp; Refurbishment Resources
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Visit PLIDCO® Product Resources"
+            style={{
+              background: '#ffffff',
+              padding: '6px 10px',
+              borderRadius: '6px',
+              display: 'inline-flex',
+              alignItems: 'center'
+            }}
+          >
+            <img
+              src="/images/plidco-logo.jpg"
+              alt="PLIDCO®"
+              style={{ height: '20px', width: 'auto', display: 'block' }}
+            />
+          </a>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="PLIDCO® Authorised Refurbishment Service Centre — View Product Resources"
+            style={{
+              background: '#ffffff',
+              padding: '6px 10px',
+              borderRadius: '6px',
+              display: 'inline-flex',
+              alignItems: 'center'
+            }}
+          >
+            <img
+              src="/images/plidco-authorised-refurbishment.png"
+              alt="PLIDCO® Authorised Refurbishment Service Centre"
+              style={{ height: '20px', width: 'auto', display: 'block' }}
+            />
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="card"
+      style={{
+        padding: '24px 28px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: '20px',
+        borderLeft: '5px solid #F97316'
+      }}
+    >
+      <div>
+        <div
+          style={{
+            fontSize: '11px',
+            fontWeight: 700,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            color: '#F97316',
+            marginBottom: '4px'
+          }}
+        >
+          Authorized Principal &amp; Service Center
+        </div>
+        <h3 style={{ fontSize: '18px', marginBottom: '4px' }}>
+          PLIDCO® Pipeline Repair Products &amp; Refurbishment
+        </h3>
+        <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
+          Click either logo to access official PLIDCO® Product Resources, datasheets &amp; installation manuals.
+        </p>
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px' }}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open PLIDCO® Product Resources"
+          style={{
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '10px',
+            padding: '12px 18px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 2px 8px rgba(14,35,68,0.06)',
+            transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+          }}
+        >
+          <img
+            src="/images/plidco-logo.jpg"
+            alt="PLIDCO® Logo"
+            style={{ height: '34px', width: 'auto', display: 'block' }}
+          />
+          <ExternalLink size={14} color="#64748b" />
+        </a>
+
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open PLIDCO® Product Resources — Authorised Refurbishment Service Centre"
+          style={{
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '10px',
+            padding: '12px 18px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 2px 8px rgba(14,35,68,0.06)',
+            transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+          }}
+        >
+          <img
+            src="/images/plidco-authorised-refurbishment.png"
+            alt="PLIDCO® Authorised Refurbishment Service Centre"
+            style={{ height: '34px', width: 'auto', maxWidth: '100%', display: 'block' }}
+          />
+          <ExternalLink size={14} color="#64748b" />
+        </a>
+      </div>
+    </div>
+  );
+}

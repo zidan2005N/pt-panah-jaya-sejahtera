@@ -3,6 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { Search, ArrowRight, Database } from 'lucide-react';
 import { api } from '../api/client';
 import ProductModal from '../components/ProductModal';
+import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 
 const categories = [
   'All',
@@ -67,6 +68,9 @@ export default function ProductsPage() {
 
       <section className="section-pad">
         <div className="container">
+          <div style={{ marginBottom: '28px' }}>
+            <PlidcoPartnerBanner />
+          </div>
           <div
             style={{
               display: 'flex',

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, Globe, MapPin } from 'lucide-react';
 import Logo from './Logo';
+import PlidcoPartnerBanner from './PlidcoPartnerBanner';
 import { companyInfo } from '../data/siteContent';
 
 export default function Footer() {
@@ -33,6 +34,7 @@ export default function Footer() {
             <p style={{ marginTop: '12px', fontSize: '13px', fontStyle: 'italic', color: '#fdba74' }}>
               &ldquo;{companyInfo.tagline}&rdquo;
             </p>
+            <PlidcoPartnerBanner compact />
           </div>
 
           <div>

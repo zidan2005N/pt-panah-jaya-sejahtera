@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight, ShieldCheck, Wrench, SearchCheck, HardHat, Droplets } from 'lucide-react';
 import { detailedServices, executionFlow } from '../data/siteContent';
+import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 
 const icons = [Wrench, ShieldCheck, SearchCheck, HardHat, Droplets];
 
@@ -20,6 +21,7 @@ export default function ServicesPage() {
 
       <section className="section-pad">
         <div className="container" style={{ display: 'grid', gap: '32px' }}>
+          <PlidcoPartnerBanner />
           {detailedServices.map((srv, idx) => {
             const Icon = icons[idx] || Wrench;
             return (

@@ -12,6 +12,7 @@ export const companyInfo = {
   website: 'www.panahjaya.co.id',
   phone: '+62 812-7608-699',
   whatsappNumber: '628127608699',
+  plidcoResourcesUrl: 'https://plidco.com/resources/product-resources/',
   location: 'Jakarta & Balikpapan Operational Support, Indonesia'
 };
 
