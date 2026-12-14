@@ -1,27 +1,26 @@
 export default function Logo({ lightText = true }) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px' }}>
-      <svg
-        width="40"
-        height="40"
-        viewBox="0 0 44 44"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-label="PT. Panah Jaya Sejahtera Logo"
+      <div
+        style={{
+          background: '#ffffff',
+          borderRadius: '10px',
+          padding: '4px 6px',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)',
+          border: '1px solid rgba(249, 115, 22, 0.45)',
+          flexShrink: 0
+        }}
       >
-        <rect width="44" height="44" rx="10" fill="#0E2344" stroke="#F97316" strokeWidth="1.5" />
-        {/* Pipeline ring */}
-        <circle cx="22" cy="22" r="12" stroke="#E5E7EB" strokeWidth="3" strokeDasharray="52 14" />
-        {/* Stylized Panah (Arrow) */}
-        <path
-          d="M14 27L28 15M28 15H19M28 15V24"
-          stroke="#F97316"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        <img
+          src="/images/pjs-logo.jpg"
+          alt="PT. Panah Jaya Sejahtera Logo"
+          style={{ height: '42px', width: 'auto', display: 'block', objectFit: 'contain' }}
         />
-      </svg>
-      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.12 }}>
         <span
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif",

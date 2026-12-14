@@ -25,7 +25,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
             }}
           >
             <img
-              src="/images/plidco-logo.jpg"
+              src="/images/plidco-logo-hd.png"
               alt="PLIDCO®"
               style={{ height: '20px', width: 'auto', display: 'block' }}
             />
@@ -107,7 +107,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
           }}
         >
           <img
-            src="/images/plidco-logo.jpg"
+            src="/images/plidco-logo-hd.png"
             alt="PLIDCO® Logo"
             style={{ height: '34px', width: 'auto', display: 'block' }}
           />
