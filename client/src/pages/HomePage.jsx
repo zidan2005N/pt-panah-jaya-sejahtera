@@ -29,6 +29,7 @@ import {
   whyChoosePjs
 } from '../data/siteContent';
 import ProductModal from '../components/ProductModal';
+import ProductCard from '../components/ProductCard';
 import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 
 const serviceIcons = [Wrench, Settings2, SearchCheck, HardHat, Droplets];
@@ -352,48 +353,7 @@ export default function HomePage() {
 
           <div className="grid-3">
             {filteredProducts.map((product) => (
-              <div key={product.id} className="card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                <div
-                  style={{
-                    height: '190px',
-                    background: `linear-gradient(to top, rgba(7,27,52,0.85), rgba(7,27,52,0.15)), url('${product.image_url}') center/cover`,
-                    padding: '16px',
-                    display: 'flex',
-                    alignItems: 'flex-end'
-                  }}
-                >
-                  <span className="badge" style={{ background: '#F97316', color: '#fff' }}>
-                    {product.category}
-                  </span>
-                </div>
-                <div style={{ padding: '22px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                  <h3 style={{ fontSize: '18px', marginBottom: '8px' }}>{product.name}</h3>
-                  <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '16px', flex: 1 }}>
-                    {product.short_description}
-                  </p>
-                  <div
-                    style={{
-                      fontSize: '12px',
-                      color: 'var(--text-muted)',
-                      padding: '10px',
-                      borderRadius: '8px',
-                      background: 'var(--bg-subtle)',
-                      marginBottom: '16px'
-                    }}
-                  >
-                    <div><strong>Pressure:</strong> {product.pressure_rating}</div>
-                    <div><strong>Range:</strong> {product.size_range}</div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-outline"
-                    style={{ width: '100%' }}
-                    onClick={() => setSelectedProduct(product)}
-                  >
-                    View Technical Specs <ArrowRight size={15} />
-                  </button>
-                </div>
-              </div>
+              <ProductCard key={product.id} product={product} onSelect={setSelectedProduct} />
             ))}
           </div>
 

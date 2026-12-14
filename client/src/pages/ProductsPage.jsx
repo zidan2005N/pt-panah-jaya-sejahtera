@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Search, ArrowRight, Database } from 'lucide-react';
+import { Search, Database } from 'lucide-react';
 import { api } from '../api/client';
 import ProductModal from '../components/ProductModal';
+import ProductCard from '../components/ProductCard';
 import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 
 const categories = [
@@ -143,63 +144,7 @@ export default function ProductsPage() {
           ) : (
             <div className="grid-3">
               {products.map((product) => (
-                <div key={product.id} className="card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                  <div
-                    style={{
-                      height: '200px',
-                      background: `linear-gradient(to top, rgba(7,27,52,0.86), rgba(7,27,52,0.12)), url('${product.image_url}') center/cover`,
-                      padding: '16px',
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'flex-end'
-                    }}
-                  >
-                    <span className="badge" style={{ background: '#F97316', color: '#fff' }}>
-                      {product.category}
-                    </span>
-                    {product.sub_category && (
-                      <span style={{ fontSize: '11px', color: '#e2e8f0', fontWeight: 600 }}>{product.sub_category}</span>
-                    )}
-                  </div>
-                  <div style={{ padding: '22px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                    <h3 style={{ fontSize: '18px', marginBottom: '8px' }}>{product.name}</h3>
-                    <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '16px', flex: 1 }}>
-                      {product.short_description}
-                    </p>
-                    <div
-                      style={{
-                        background: 'var(--bg-subtle)',
-                        borderRadius: '8px',
-                        padding: '10px 12px',
-                        fontSize: '12px',
-                        marginBottom: '16px',
-                        display: 'grid',
-                        gap: '4px'
-                      }}
-                    >
-                      <div><strong>Pressure:</strong> {product.pressure_rating}</div>
-                      <div><strong>Size / Flow:</strong> {product.size_range}</div>
-                      <div><strong>Standards:</strong> {product.standards}</div>
-                    </div>
-                    <div style={{ display: 'flex', gap: '8px' }}>
-                      <button
-                        type="button"
-                        className="btn btn-outline"
-                        style={{ flex: 1, padding: '10px 12px', fontSize: '13px' }}
-                        onClick={() => setSelectedProduct(product)}
-                      >
-                        Specs
-                      </button>
-                      <Link
-                        to={`/contact?product=${encodeURIComponent(product.name)}`}
-                        className="btn btn-primary"
-                        style={{ flex: 1, padding: '10px 12px', fontSize: '13px' }}
-                      >
-                        Quote <ArrowRight size={14} />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                <ProductCard key={product.id} product={product} onSelect={setSelectedProduct} showDetails />
               ))}
             </div>
           )}

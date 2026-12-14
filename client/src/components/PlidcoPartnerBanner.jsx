@@ -4,6 +4,7 @@ import { companyInfo } from '../data/siteContent';
 export default function PlidcoPartnerBanner({ compact = false }) {
   const resourcesHref = companyInfo.plidcoResourcesUrl;
   const refurbHref = companyInfo.plidcoRefurbishmentUrl;
+  const texsteamHref = companyInfo.texsteamCatalogUrl;
 
   if (compact) {
     return (
@@ -50,6 +51,25 @@ export default function PlidcoPartnerBanner({ compact = false }) {
               style={{ height: '20px', width: 'auto', display: 'block' }}
             />
           </a>
+          <a
+            href={texsteamHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Texsteam™ Chemical Injection Pump — Product Guide PDF"
+            style={{
+              background: '#ffffff',
+              padding: '5px 10px',
+              borderRadius: '6px',
+              display: 'inline-flex',
+              alignItems: 'center'
+            }}
+          >
+            <img
+              src="/images/texsteam-logo-hd.png"
+              alt="Texsteam Chemical Injection Pump"
+              style={{ height: '22px', width: 'auto', display: 'block' }}
+            />
+          </a>
         </div>
       </div>
     );
@@ -82,10 +102,10 @@ export default function PlidcoPartnerBanner({ compact = false }) {
           Authorized Principal &amp; Service Center
         </div>
         <h3 style={{ fontSize: '18px', marginBottom: '4px' }}>
-          PLIDCO® Pipeline Repair Products &amp; Refurbishment
+          PLIDCO® Pipeline Repair &amp; TEXSTEAM™ Chemical Injection Systems
         </h3>
         <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-          Click the logos to access official PLIDCO® Product Resources and Refurbishing Services.
+          Click the logos to access official PLIDCO® Product Resources, Refurbishing Services, and Texsteam™ Pump PDF.
         </p>
       </div>
 
@@ -136,6 +156,31 @@ export default function PlidcoPartnerBanner({ compact = false }) {
             src="/images/plidco-authorised-refurbishment.png"
             alt="PLIDCO® Authorised Refurbishment Service Centre"
             style={{ height: '34px', width: 'auto', maxWidth: '100%', display: 'block' }}
+          />
+          <ExternalLink size={14} color="#64748b" />
+        </a>
+
+        <a
+          href={texsteamHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open Texsteam Chemical Injection Pump Guide (PDF)"
+          style={{
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '10px',
+            padding: '10px 16px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 2px 8px rgba(14,35,68,0.06)',
+            transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+          }}
+        >
+          <img
+            src="/images/texsteam-logo-hd.png"
+            alt="Texsteam Chemical Injection Pump"
+            style={{ height: '38px', width: 'auto', display: 'block' }}
           />
           <ExternalLink size={14} color="#64748b" />
         </a>

@@ -14,6 +14,7 @@ export const companyInfo = {
   whatsappNumber: '628127608699',
   plidcoResourcesUrl: 'https://plidco.com/resources/product-resources/',
   plidcoRefurbishmentUrl: 'https://plidco.com/services/refurbishing-services/',
+  texsteamCatalogUrl: 'https://www.dresserutility.com/wp-content/uploads/NGS-IPG-0001.pdf',
   location: 'Jakarta & Balikpapan Operational Support, Indonesia'
 };
 

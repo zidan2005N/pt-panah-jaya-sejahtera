@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
-import { X, CheckCircle2, Gauge, Ruler, Thermometer, ShieldCheck, ArrowRight } from 'lucide-react';
+import { X, CheckCircle2, Gauge, Ruler, Thermometer, ShieldCheck, ArrowRight, FileText } from 'lucide-react';
 
 export default function ProductModal({ product, onClose }) {
   if (!product) return null;
+
+  const isLogoImage = Boolean(product.image_url && product.image_url.startsWith('/images/'));
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -10,10 +12,33 @@ export default function ProductModal({ product, onClose }) {
         <div
           style={{
             position: 'relative',
-            height: '240px',
-            background: `linear-gradient(to top, rgba(7,27,52,0.92), rgba(7,27,52,0.35)), url('${product.image_url}') center/cover`
+            height: isLogoImage ? '230px' : '240px',
+            background: isLogoImage
+              ? '#0E2344'
+              : `linear-gradient(to top, rgba(7,27,52,0.92), rgba(7,27,52,0.35)), url('${product.image_url}') center/cover`,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'flex-end'
           }}
         >
+          {isLogoImage && (
+            <div
+              style={{
+                background: '#ffffff',
+                padding: '18px 24px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flex: 1
+              }}
+            >
+              <img
+                src={product.image_url}
+                alt={product.name}
+                style={{ maxHeight: '95px', maxWidth: '100%', objectFit: 'contain' }}
+              />
+            </div>
+          )}
           <button
             type="button"
             onClick={onClose}
@@ -36,7 +61,13 @@ export default function ProductModal({ product, onClose }) {
           >
             <X size={18} />
           </button>
-          <div style={{ position: 'absolute', bottom: '20px', left: '24px', right: '24px', color: '#fff' }}>
+          <div
+            style={
+              isLogoImage
+                ? { padding: '14px 24px 16px', color: '#fff' }
+                : { position: 'absolute', bottom: '20px', left: '24px', right: '24px', color: '#fff' }
+            }
+          >
             <span className="badge badge-orange" style={{ marginBottom: '8px', background: '#F97316', color: '#fff' }}>
               {product.category} {product.sub_category ? `• ${product.sub_category}` : ''}
             </span>
@@ -119,13 +150,25 @@ export default function ProductModal({ product, onClose }) {
             <button type="button" className="btn btn-outline" onClick={onClose}>
               Close
             </button>
-            <Link
-              to={`/contact?product=${encodeURIComponent(product.name)}`}
-              className="btn btn-primary"
-              onClick={onClose}
-            >
-              Request Quotation for This Product <ArrowRight size={16} />
-            </Link>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              {product.datasheet_url && (
+                <a
+                  href={product.datasheet_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-navy"
+                >
+                  <FileText size={16} /> Open Product PDF
+                </a>
+              )}
+              <Link
+                to={`/contact?product=${encodeURIComponent(product.name)}`}
+                className="btn btn-primary"
+                onClick={onClose}
+              >
+                Request Quotation for This Product <ArrowRight size={16} />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

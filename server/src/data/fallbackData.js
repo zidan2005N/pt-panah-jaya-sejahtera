@@ -210,6 +210,37 @@ export const fallbackProducts = [
     ],
     image_url:
       'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1000&q=80',
+    datasheet_url: null,
+    is_featured: true
+  },
+  {
+    id: 8,
+    slug: 'texsteam-chemical-injection-pump',
+    name: 'Texsteam Chemical Injection Pump',
+    category: 'Chemical Injection Pumps',
+    sub_category: 'Texsteam™ (TXT) Series',
+    short_description:
+      'Official Texsteam™ (TXT) pneumatic and electric chemical injection pumps for oil & gas production, wellhead dosing, and pipeline treatment.',
+    full_description:
+      'Texsteam™ (TXT) positive-displacement chemical injection pumps are industry-proven for reliable metering in upstream oil & gas, gas gathering, and process facilities. Available in gas/air-driven pneumatic and electric motor configurations.',
+    pressure_rating: 'Up to 10,000+ PSI (Model Dependent)',
+    size_range: 'Pneumatic & Electric Metering Series',
+    temperature_range: '-29°C to +120°C',
+    standards: 'API 675 / NACE MR0175 Options',
+    applications: [
+      'Corrosion & scale inhibitor injection',
+      'Methanol & glycol hydrate control',
+      'Gas odorization & biocide dosing',
+      'Offshore & remote wellhead skids'
+    ],
+    features: [
+      'Gas/air-driven pneumatic & electric drives',
+      'Adjustable stroke & variable injection rate',
+      '316SS & corrosion-resistant wetted trims',
+      'Official Dresser Utility / Texsteam™ Guide PDF'
+    ],
+    image_url: '/images/texsteam-logo-hd.png',
+    datasheet_url: 'https://www.dresserutility.com/wp-content/uploads/NGS-IPG-0001.pdf',
     is_featured: true
   }
 ];
