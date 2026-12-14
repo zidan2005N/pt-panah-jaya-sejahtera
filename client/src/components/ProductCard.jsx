@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileText } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 
 export default function ProductCard({ product, onSelect, showDetails = false }) {
   const isLogoImage = Boolean(product.image_url && product.image_url.startsWith('/images/'));
@@ -67,7 +67,22 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
     <div className="card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
       {mediaHeader}
       <div style={{ padding: '22px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <h3 style={{ fontSize: '18px', marginBottom: '8px' }}>{product.name}</h3>
+        <h3 style={{ fontSize: '18px', marginBottom: '8px' }}>
+          {product.datasheet_url ? (
+            <a
+              href={product.datasheet_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'inherit', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+              title={`Open ${product.name} PDF`}
+            >
+              <span>{product.name}</span>
+              <ExternalLink size={15} color="#F97316" style={{ flexShrink: 0 }} />
+            </a>
+          ) : (
+            product.name
+          )}
+        </h3>
         <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '16px', flex: 1 }}>
           {product.short_description}
         </p>
@@ -88,25 +103,25 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
         </div>
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className="btn btn-outline"
-            style={{ flex: 1, padding: '10px 12px', fontSize: '13px' }}
-            onClick={() => onSelect(product)}
-          >
-            {showDetails ? 'Specs' : 'View Technical Specs'}
-          </button>
-          {product.datasheet_url && (
+          {product.datasheet_url ? (
             <a
               href={product.datasheet_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-navy"
-              style={{ padding: '10px 12px', fontSize: '13px' }}
-              title="Open Official Product PDF"
+              className="btn btn-outline"
+              style={{ flex: 1, padding: '10px 12px', fontSize: '13px' }}
             >
-              <FileText size={14} /> PDF
+              View Product PDF <ExternalLink size={14} />
             </a>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-outline"
+              style={{ flex: 1, padding: '10px 12px', fontSize: '13px' }}
+              onClick={() => onSelect(product)}
+            >
+              {showDetails ? 'Specs' : 'View Technical Specs'}
+            </button>
           )}
           {showDetails && (
             <Link
