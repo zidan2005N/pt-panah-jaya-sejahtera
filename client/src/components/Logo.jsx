@@ -20,7 +20,7 @@ export default function Logo({ lightText = true }) {
           style={{ height: '42px', width: 'auto', display: 'block', objectFit: 'contain' }}
         />
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.12 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.12, whiteSpace: 'nowrap' }}>
         <span
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif",
