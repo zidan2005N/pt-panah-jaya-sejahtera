@@ -2,7 +2,8 @@ import { ExternalLink } from 'lucide-react';
 import { companyInfo } from '../data/siteContent';
 
 export default function PlidcoPartnerBanner({ compact = false }) {
-  const href = companyInfo.plidcoResourcesUrl;
+  const resourcesHref = companyInfo.plidcoResourcesUrl;
+  const refurbHref = companyInfo.plidcoRefurbishmentUrl;
 
   if (compact) {
     return (
@@ -12,7 +13,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
           <a
-            href={href}
+            href={resourcesHref}
             target="_blank"
             rel="noopener noreferrer"
             title="Visit PLIDCO® Product Resources"
@@ -31,10 +32,10 @@ export default function PlidcoPartnerBanner({ compact = false }) {
             />
           </a>
           <a
-            href={href}
+            href={refurbHref}
             target="_blank"
             rel="noopener noreferrer"
-            title="PLIDCO® Authorised Refurbishment Service Centre — View Product Resources"
+            title="PLIDCO® Authorised Refurbishment Service Centre — View Refurbishing Services"
             style={{
               background: '#ffffff',
               padding: '6px 10px',
@@ -84,13 +85,13 @@ export default function PlidcoPartnerBanner({ compact = false }) {
           PLIDCO® Pipeline Repair Products &amp; Refurbishment
         </h3>
         <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-          Click either logo to access official PLIDCO® Product Resources, datasheets &amp; installation manuals.
+          Click the logos to access official PLIDCO® Product Resources and Refurbishing Services.
         </p>
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px' }}>
         <a
-          href={href}
+          href={resourcesHref}
           target="_blank"
           rel="noopener noreferrer"
           title="Open PLIDCO® Product Resources"
@@ -115,10 +116,10 @@ export default function PlidcoPartnerBanner({ compact = false }) {
         </a>
 
         <a
-          href={href}
+          href={refurbHref}
           target="_blank"
           rel="noopener noreferrer"
-          title="Open PLIDCO® Product Resources — Authorised Refurbishment Service Centre"
+          title="Open PLIDCO® Refurbishing Services"
           style={{
             background: '#ffffff',
             border: '1px solid #e2e8f0',

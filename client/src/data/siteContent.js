@@ -13,6 +13,7 @@ export const companyInfo = {
   phone: '+62 812-7608-699',
   whatsappNumber: '628127608699',
   plidcoResourcesUrl: 'https://plidco.com/resources/product-resources/',
+  plidcoRefurbishmentUrl: 'https://plidco.com/services/refurbishing-services/',
   location: 'Jakarta & Balikpapan Operational Support, Indonesia'
 };
 
