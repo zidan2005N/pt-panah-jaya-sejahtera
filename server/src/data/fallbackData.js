@@ -43,13 +43,13 @@ export const fallbackProducts = [
   {
     id: 2,
     slug: 'custom-engineered-pipeline-accessories',
-    name: 'Custom Engineered Clamps & Pipeline Accessories',
+    name: 'Authorised Refurbishment Service Centre',
     category: 'Repair Clamps',
-    sub_category: 'Custom & Accessories',
+    sub_category: 'PLIDCO® Authorised Centre',
     short_description:
-      'Bespoke clamps, hot-tap fittings, replacement elastomer seals, B7/L7 bolting kits, and clamp refurbishment spare parts.',
+      'Audited and Authorised PLIDCO Refurbishment Service Center in Indonesia with certified technicians who are fully trained at PLIDCO.',
     full_description:
-      'Complete range of engineered pipeline repair accessories and OEM-grade replacement components supporting planned maintenance and clamp refurbishment programs across Indonesia.',
+      'Audited and Authorised PLIDCO Refurbishment Service Center in Indonesia with certified technicians who are fully trained at PLIDCO. Our workshop delivers incoming inspection, dimensional verification, surface preparation, sandblasting & coating, elastomer & hardware replacement, hydrostatic testing, and complete material traceability documentation.',
     pressure_rating: null,
     size_range: null,
     temperature_range: '-40°C to +250°C',
@@ -70,7 +70,7 @@ export const fallbackProducts = [
       'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1000&q=80',
     gallery: null,
     datasheet_url: null,
-    is_featured: false
+    is_featured: true
   },
   {
     id: 5,

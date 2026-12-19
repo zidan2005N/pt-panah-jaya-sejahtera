@@ -200,8 +200,15 @@ export async function ensureTablesAndSeed() {
       const accessories = fallbackProducts.find((p) => p.slug === 'custom-engineered-pipeline-accessories');
       if (accessories) {
         await conn.query(
-          'UPDATE products SET features = ?, pressure_rating = NULL, size_range = NULL, standards = NULL WHERE slug = ?',
-          [JSON.stringify(accessories.features), accessories.slug]
+          'UPDATE products SET name = ?, sub_category = ?, short_description = ?, full_description = ?, features = ?, is_featured = 1, pressure_rating = NULL, size_range = NULL, standards = NULL WHERE slug = ?',
+          [
+            accessories.name,
+            accessories.sub_category,
+            accessories.short_description,
+            accessories.full_description,
+            JSON.stringify(accessories.features),
+            accessories.slug
+          ]
         );
       }
       const mechPump = fallbackProducts.find((p) => p.slug === 'mechanical-diaphragm-injection-pump');

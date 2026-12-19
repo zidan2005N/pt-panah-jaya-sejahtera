@@ -31,11 +31,11 @@ INSERT INTO products (
 ),
 (
   'custom-engineered-pipeline-accessories',
-  'Custom Engineered Clamps & Pipeline Accessories',
+  'Authorised Refurbishment Service Centre',
   'Repair Clamps',
-  'Custom & Accessories',
-  'Bespoke clamps, hot-tap fittings, replacement elastomer seals, B7/L7 bolting kits, and clamp refurbishment spare parts.',
-  'Complete range of engineered pipeline repair accessories and OEM-grade replacement components supporting planned maintenance and clamp refurbishment programs across Indonesia.',
+  'PLIDCO® Authorised Centre',
+  'Audited and Authorised PLIDCO Refurbishment Service Center in Indonesia with certified technicians who are fully trained at PLIDCO.',
+  'Audited and Authorised PLIDCO Refurbishment Service Center in Indonesia with certified technicians who are fully trained at PLIDCO. Our workshop delivers incoming inspection, dimensional verification, surface preparation, sandblasting & coating, elastomer & hardware replacement, hydrostatic testing, and complete material traceability documentation.',
   NULL,
   NULL,
   '-40°C to +250°C',
@@ -45,7 +45,7 @@ INSERT INTO products (
   'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1000&q=80',
   NULL,
   NULL,
-  FALSE
+  TRUE
 ),
 (
   'mechanical-diaphragm-injection-pump',
