@@ -42,8 +42,8 @@ INSERT INTO products (
   NULL,
   '["Clamp refurbishment spare parts", "Elastomer seal kit replacement", "Subsea & sour service bolting", "Pipe support & reinforcement saddles"]',
   '["Viton or other elastomer molded seals", "Xylan / PTFE coated fasteners", "Traceable heat numbers & MTC", "Fast emergency fabrication turnaround"]',
-  'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1000&q=80',
-  NULL,
+  '/images/refurb-1.jpg',
+  '["/images/refurb-1.jpg", "/images/refurb-2.jpg", "/images/refurb-3.jpg", "/images/refurb-4.jpg", "/images/refurb-5.jpg", "/images/refurb-6.jpg"]',
   NULL,
   TRUE
 ),

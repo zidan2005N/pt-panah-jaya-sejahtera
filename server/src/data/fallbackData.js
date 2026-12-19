@@ -66,9 +66,15 @@ export const fallbackProducts = [
       'Traceable heat numbers & MTC',
       'Fast emergency fabrication turnaround'
     ],
-    image_url:
-      'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1000&q=80',
-    gallery: null,
+    image_url: '/images/refurb-1.jpg',
+    gallery: [
+      '/images/refurb-1.jpg',
+      '/images/refurb-2.jpg',
+      '/images/refurb-3.jpg',
+      '/images/refurb-4.jpg',
+      '/images/refurb-5.jpg',
+      '/images/refurb-6.jpg'
+    ],
     datasheet_url: null,
     is_featured: true
   },

@@ -85,6 +85,43 @@ export default function ServicesPage() {
                     </ul>
                   </div>
                 </div>
+
+                {srv.id === 'clamp-refurbishment' && (
+                  <div style={{ marginTop: '26px' }}>
+                    <h3 style={{ fontSize: '16px', marginBottom: '12px', color: '#F97316' }}>
+                      Refurbishment Facility — PLIDCO® Authorised Refurbishment Service Centre
+                    </h3>
+                    <div className="grid-3" style={{ gap: '14px' }}>
+                      {[
+                        ['/images/refurb-1.jpg', 'PLIDCO Authorised Refurbishment Service Centre Exterior'],
+                        ['/images/refurb-2.jpg', 'Main Refurbishment Workshop Bay'],
+                        ['/images/refurb-3.jpg', 'Dedicated Sandblasting Area'],
+                        ['/images/refurb-4.jpg', 'Dedicated Coating & Painting Area'],
+                        ['/images/refurb-5.jpg', 'Controlled Parts & Seal Storage'],
+                        ['/images/refurb-6.jpg', 'Forklift & Material Handling Bay']
+                      ].map(([src, label]) => (
+                        <div
+                          key={src}
+                          style={{
+                            borderRadius: '10px',
+                            overflow: 'hidden',
+                            border: '1px solid var(--border-color)',
+                            background: 'var(--bg-subtle)'
+                          }}
+                        >
+                          <img
+                            src={src}
+                            alt={label}
+                            style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
+                          />
+                          <div style={{ padding: '8px 12px', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
+                            {label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
