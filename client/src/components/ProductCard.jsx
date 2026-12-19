@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -10,9 +10,18 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
         ? [product.image_url]
         : [];
   const [imgIdx, setImgIdx] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
   const currentImg = images[imgIdx] || product.image_url;
   const isLogoImage = Boolean(currentImg && (currentImg.includes('logo') || currentImg.includes('texsteam')));
   const hasGallery = images.length > 1;
+
+  useEffect(() => {
+    if (!hasGallery || isHovered) return undefined;
+    const timer = setInterval(() => {
+      setImgIdx((prev) => (prev + 1) % images.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [hasGallery, isHovered, images.length]);
 
   const prevImage = (e) => {
     e.stopPropagation();
@@ -66,18 +75,47 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
   ) : (
     <div
       onClick={() => onSelect(product)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       style={{
         position: 'relative',
         height: showDetails ? '220px' : '205px',
-        background: `linear-gradient(to top, rgba(7,27,52,0.82) 0%, rgba(7,27,52,0.1) 55%), url('${currentImg}') center/cover no-repeat`,
         padding: '14px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        cursor: 'pointer'
+        cursor: 'pointer',
+        overflow: 'hidden',
+        backgroundColor: '#071B34'
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+      {images.map((src, idx) => (
+        <img
+          key={src}
+          src={src}
+          alt={`${product.name} ${idx + 1}`}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: idx === imgIdx ? 1 : 0,
+            transition: 'opacity 0.55s ease',
+            pointerEvents: 'none'
+          }}
+        />
+      ))}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(to top, rgba(7,27,52,0.82) 0%, rgba(7,27,52,0.12) 55%)',
+          pointerEvents: 'none'
+        }}
+      />
+
+      <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
         {hasGallery ? (
           <span
             style={{
@@ -104,6 +142,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
             aria-label="Previous photo"
             style={{
               position: 'absolute',
+              zIndex: 2,
               left: '10px',
               top: '50%',
               transform: 'translateY(-50%)',
@@ -127,6 +166,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
             aria-label="Next photo"
             style={{
               position: 'absolute',
+              zIndex: 2,
               right: '10px',
               top: '50%',
               transform: 'translateY(-50%)',
@@ -147,7 +187,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
         </>
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '8px' }}>
+      <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '8px' }}>
         <span className="badge" style={{ background: '#F97316', color: '#fff' }}>
           {product.category}
         </span>
