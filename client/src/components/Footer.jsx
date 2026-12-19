@@ -53,11 +53,10 @@ export default function Footer() {
             <h4 style={{ color: '#fff', fontSize: '15px', marginBottom: '14px' }}>Core Solutions</h4>
             <ul style={{ listStyle: 'none', display: 'grid', gap: '8px', fontSize: '14px', color: '#94a3b8' }}>
               <li><Link to="/products?category=Repair+Clamps">Pipeline Repair Clamps</Link></li>
-              <li><Link to="/products?category=Split+Sleeves">Split Repair Sleeves</Link></li>
-              <li><Link to="/products?category=Encapsulation+Systems">Encapsulation Systems</Link></li>
               <li><Link to="/services#clamp-refurbishment">Clamp Refurbishment</Link></li>
               <li><Link to="/services#installation-inspection">Installation Inspection</Link></li>
               <li><Link to="/products?category=Chemical+Injection+Pumps">Chemical Injection Pumps</Link></li>
+              <li><Link to="/products?category=Torque+Wrench+%26+ECITB">Hydraulic Torque Wrench &amp; ECITB</Link></li>
             </ul>
           </div>
 

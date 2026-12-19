@@ -1,10 +1,24 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X, CheckCircle2, Gauge, Ruler, Thermometer, ShieldCheck, ArrowRight, FileText } from 'lucide-react';
+import { X, CheckCircle2, ArrowRight, FileText } from 'lucide-react';
 
 export default function ProductModal({ product, onClose }) {
+  const images =
+    product && Array.isArray(product.gallery) && product.gallery.length > 0
+      ? product.gallery
+      : product?.image_url
+        ? [product.image_url]
+        : [];
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [product?.id]);
+
   if (!product) return null;
 
-  const isLogoImage = Boolean(product.image_url && product.image_url.startsWith('/images/'));
+  const currentImg = images[activeIdx] || product.image_url;
+  const isLogoImage = Boolean(currentImg && (currentImg.includes('logo') || currentImg.includes('texsteam')));
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -12,10 +26,10 @@ export default function ProductModal({ product, onClose }) {
         <div
           style={{
             position: 'relative',
-            height: isLogoImage ? '230px' : '240px',
+            height: isLogoImage ? '230px' : '300px',
             background: isLogoImage
               ? '#0E2344'
-              : `linear-gradient(to top, rgba(7,27,52,0.92), rgba(7,27,52,0.35)), url('${product.image_url}') center/cover`,
+              : `linear-gradient(to top, rgba(7,27,52,0.9) 0%, rgba(7,27,52,0.18) 55%), url('${currentImg}') center/cover no-repeat`,
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end'
@@ -33,7 +47,7 @@ export default function ProductModal({ product, onClose }) {
               }}
             >
               <img
-                src={product.image_url}
+                src={currentImg}
                 alt={product.name}
                 style={{ maxHeight: '95px', maxWidth: '100%', objectFit: 'contain' }}
               />
@@ -76,44 +90,45 @@ export default function ProductModal({ product, onClose }) {
         </div>
 
         <div style={{ padding: '28px' }}>
+          {images.length > 1 && (
+            <div style={{ marginBottom: '22px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: '#F97316', marginBottom: '10px', textTransform: 'uppercase' }}>
+                Product Gallery ({images.length} Photos)
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))', gap: '10px' }}>
+                {images.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    style={{
+                      padding: 0,
+                      borderRadius: '8px',
+                      overflow: 'hidden',
+                      border: idx === activeIdx ? '3px solid #F97316' : '1px solid var(--border-color)',
+                      cursor: 'pointer',
+                      height: '72px',
+                      background: 'transparent'
+                    }}
+                  >
+                    <img
+                      src={src}
+                      alt={`${product.name} ${idx + 1}`}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <p style={{ color: 'var(--text-muted)', marginBottom: '24px', fontSize: '15px' }}>
             {product.full_description}
           </p>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
-              gap: '12px',
-              marginBottom: '24px'
-            }}
-          >
-            {[
-              [Gauge, 'Pressure Rating', product.pressure_rating],
-              [Ruler, 'Size / Flow Range', product.size_range],
-              [Thermometer, 'Temp. Range', product.temperature_range],
-              [ShieldCheck, 'Codes & Standards', product.standards]
-            ].map(([Icon, label, value]) => (
-              <div
-                key={label}
-                style={{
-                  background: 'var(--bg-subtle)',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: '10px',
-                  padding: '12px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#F97316', fontWeight: 700 }}>
-                  <Icon size={14} /> {label}
-                </div>
-                <div style={{ fontSize: '13px', fontWeight: 600, marginTop: '4px' }}>{value || 'Standard'}</div>
-              </div>
-            ))}
-          </div>
-
           <div className="grid-2" style={{ gap: '20px', marginBottom: '26px' }}>
             <div>
-              <h4 style={{ fontSize: '15px', marginBottom: '10px', color: 'var(--text-main)' }}>Key Engineering Features</h4>
+              <h4 style={{ fontSize: '15px', marginBottom: '10px', color: 'var(--text-main)' }}>Key Features &amp; Scope</h4>
               <ul className="check-list">
                 {(product.features || []).map((item) => (
                   <li key={item}>

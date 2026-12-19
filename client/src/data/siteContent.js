@@ -72,11 +72,11 @@ export const detailedServices = [
     itemsTitle: 'Product Range',
     items: [
       'Emergency Repair Clamps',
-      'Split Repair Sleeves',
       'Leak Repair Clamps',
-      'Encapsulation Systems',
       'Custom Engineered Clamps',
-      'Pipeline Repair Accessories'
+      'Pipeline Repair Accessories',
+      'Rental Hydraulic Torque Wrench',
+      'Certified Technician Approved ECITB (MJI Level 1 & Level 3)'
     ],
     benefitsTitle: 'Key Benefits',
     benefits: ['Rapid delivery', 'Long service life', 'Reduced downtime', 'Engineered solutions']

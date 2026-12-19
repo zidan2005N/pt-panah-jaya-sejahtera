@@ -198,9 +198,8 @@ export default function AdminPage() {
                       onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
                     >
                       <option>Repair Clamps</option>
-                      <option>Split Sleeves</option>
-                      <option>Encapsulation Systems</option>
                       <option>Chemical Injection Pumps</option>
+                      <option>Torque Wrench &amp; ECITB</option>
                     </select>
                   </div>
                   <div className="form-group">

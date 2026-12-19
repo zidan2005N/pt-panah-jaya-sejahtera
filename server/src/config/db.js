@@ -61,7 +61,7 @@ export async function ensureTablesAndSeed() {
         id INT AUTO_INCREMENT PRIMARY KEY,
         slug VARCHAR(120) NOT NULL UNIQUE,
         name VARCHAR(180) NOT NULL,
-        category ENUM('Repair Clamps', 'Split Sleeves', 'Encapsulation Systems', 'Chemical Injection Pumps') NOT NULL,
+        category VARCHAR(120) NOT NULL,
         sub_category VARCHAR(120) DEFAULT NULL,
         short_description TEXT NOT NULL,
         full_description TEXT NOT NULL,
@@ -72,6 +72,7 @@ export async function ensureTablesAndSeed() {
         applications JSON DEFAULT NULL,
         features JSON DEFAULT NULL,
         image_url VARCHAR(500) DEFAULT NULL,
+        gallery JSON DEFAULT NULL,
         datasheet_url VARCHAR(500) DEFAULT NULL,
         is_featured BOOLEAN DEFAULT TRUE,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -90,6 +91,7 @@ export async function ensureTablesAndSeed() {
         summary TEXT NOT NULL,
         deliverables JSON DEFAULT NULL,
         image_url VARCHAR(500) DEFAULT NULL,
+        gallery JSON DEFAULT NULL,
         datasheet_url VARCHAR(500) DEFAULT NULL,
         is_featured BOOLEAN DEFAULT TRUE,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -130,21 +132,28 @@ export async function ensureTablesAndSeed() {
       )
     `);
 
+    await conn.query('ALTER TABLE products MODIFY COLUMN category VARCHAR(120) NOT NULL');
+
     const [cols] = await conn.query("SHOW COLUMNS FROM products LIKE 'datasheet_url'");
     if (cols.length === 0) {
       await conn.query('ALTER TABLE products ADD COLUMN datasheet_url VARCHAR(500) DEFAULT NULL AFTER image_url');
+    }
+    const [galleryCols] = await conn.query("SHOW COLUMNS FROM products LIKE 'gallery'");
+    if (galleryCols.length === 0) {
+      await conn.query('ALTER TABLE products ADD COLUMN gallery JSON DEFAULT NULL AFTER image_url');
     }
 
     const [[{ count: productCount }]] = await conn.query('SELECT COUNT(*) AS count FROM products');
     if (productCount === 0) {
       for (const p of fallbackProducts) {
         await conn.query(
-          `INSERT INTO products (slug, name, category, sub_category, short_description, full_description, pressure_rating, size_range, temperature_range, standards, applications, features, image_url, datasheet_url, is_featured)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO products (slug, name, category, sub_category, short_description, full_description, pressure_rating, size_range, temperature_range, standards, applications, features, image_url, gallery, datasheet_url, is_featured)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             p.slug, p.name, p.category, p.sub_category, p.short_description, p.full_description,
             p.pressure_rating, p.size_range, p.temperature_range, p.standards,
-            JSON.stringify(p.applications), JSON.stringify(p.features), p.image_url, p.datasheet_url || null, p.is_featured ? 1 : 0
+            JSON.stringify(p.applications), JSON.stringify(p.features), p.image_url,
+            p.gallery ? JSON.stringify(p.gallery) : null, p.datasheet_url || null, p.is_featured ? 1 : 0
           ]
         );
       }
@@ -177,17 +186,45 @@ export async function ensureTablesAndSeed() {
       }
       console.log(`✅ Auto-seeded MySQL database "${resolved.database}".`);
     } else {
-      const texsteam = fallbackProducts.find((p) => p.slug === 'texsteam-chemical-injection-pump');
-      if (texsteam) {
+      // Sync revisions for existing MySQL databases (Railway / local)
+      await conn.query(
+        "DELETE FROM products WHERE slug IN ('high-pressure-split-repair-sleeve', 'flange-valve-encapsulation-system')"
+      );
+      const clamp = fallbackProducts.find((p) => p.slug === 'emergency-pipeline-repair-clamp');
+      if (clamp) {
         await conn.query(
-          `INSERT IGNORE INTO products (slug, name, category, sub_category, short_description, full_description, pressure_rating, size_range, temperature_range, standards, applications, features, image_url, datasheet_url, is_featured)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          [
-            texsteam.slug, texsteam.name, texsteam.category, texsteam.sub_category, texsteam.short_description, texsteam.full_description,
-            texsteam.pressure_rating, texsteam.size_range, texsteam.temperature_range, texsteam.standards,
-            JSON.stringify(texsteam.applications), JSON.stringify(texsteam.features), texsteam.image_url, texsteam.datasheet_url, 1
-          ]
+          'UPDATE products SET image_url = ?, gallery = ?, pressure_rating = NULL, size_range = NULL, standards = NULL WHERE slug = ?',
+          [clamp.image_url, JSON.stringify(clamp.gallery), clamp.slug]
         );
+      }
+      for (const slug of [
+        'texsteam-chemical-injection-pump',
+        'rental-hydraulic-torque-wrench',
+        'ecitb-mechanical-joint-integrity-technician'
+      ]) {
+        const prod = fallbackProducts.find((p) => p.slug === slug);
+        if (prod) {
+          await conn.query(
+            `INSERT INTO products (slug, name, category, sub_category, short_description, full_description, pressure_rating, size_range, temperature_range, standards, applications, features, image_url, gallery, datasheet_url, is_featured)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON DUPLICATE KEY UPDATE
+               name = VALUES(name),
+               category = VALUES(category),
+               sub_category = VALUES(sub_category),
+               short_description = VALUES(short_description),
+               full_description = VALUES(full_description),
+               applications = VALUES(applications),
+               features = VALUES(features),
+               image_url = VALUES(image_url),
+               datasheet_url = VALUES(datasheet_url)`,
+            [
+              prod.slug, prod.name, prod.category, prod.sub_category, prod.short_description, prod.full_description,
+              prod.pressure_rating, prod.size_range, prod.temperature_range, prod.standards,
+              JSON.stringify(prod.applications), JSON.stringify(prod.features), prod.image_url,
+              prod.gallery ? JSON.stringify(prod.gallery) : null, prod.datasheet_url || null, 1
+            ]
+          );
+        }
       }
     }
   } catch (err) {

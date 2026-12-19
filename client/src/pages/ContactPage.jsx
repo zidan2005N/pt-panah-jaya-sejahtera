@@ -298,7 +298,7 @@ export default function ContactPage() {
                     type="text"
                     name="product_reference"
                     className="form-control"
-                    placeholder='e.g. 16" Split Sleeve / API 675 Pump'
+                    placeholder='e.g. Emergency Repair Clamp / Texsteam Pump / Torque Wrench'
                     value={form.product_reference}
                     onChange={handleChange}
                   />

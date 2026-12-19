@@ -21,6 +21,7 @@ function normalizeProduct(row) {
     ...row,
     applications: parseJson(row.applications),
     features: parseJson(row.features),
+    gallery: row.gallery ? parseJson(row.gallery) : null,
     is_featured: Boolean(row.is_featured)
   };
 }

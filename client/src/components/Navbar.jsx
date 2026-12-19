@@ -64,17 +64,13 @@ export default function Navbar({ theme, toggleTheme }) {
                 <strong>Repair Clamps</strong>
                 <span>Emergency, leak repair &amp; custom clamps</span>
               </Link>
-              <Link to="/products?category=Split+Sleeves" className="dropdown-link">
-                <strong>Split Sleeves</strong>
-                <span>Permanent structural pipe reinforcement</span>
-              </Link>
-              <Link to="/products?category=Encapsulation+Systems" className="dropdown-link">
-                <strong>Encapsulation Systems</strong>
-                <span>Custom flange, valve &amp; tee enclosures</span>
-              </Link>
               <Link to="/products?category=Chemical+Injection+Pumps" className="dropdown-link">
                 <strong>Chemical Injection Pumps</strong>
-                <span>Mechanical, hydraulic diaphragm &amp; plunger</span>
+                <span>Texsteam™, diaphragm &amp; plunger pumps</span>
+              </Link>
+              <Link to="/products?category=Torque+Wrench+%26+ECITB" className="dropdown-link">
+                <strong>Torque Wrench &amp; ECITB</strong>
+                <span>Hydraulic torque rental &amp; MJI Level 1 &amp; 3</span>
               </Link>
             </div>
           </li>

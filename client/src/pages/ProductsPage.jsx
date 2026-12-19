@@ -9,9 +9,8 @@ import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 const categories = [
   'All',
   'Repair Clamps',
-  'Split Sleeves',
-  'Encapsulation Systems',
-  'Chemical Injection Pumps'
+  'Chemical Injection Pumps',
+  'Torque Wrench & ECITB'
 ];
 
 export default function ProductsPage() {
@@ -61,8 +60,8 @@ export default function ProductsPage() {
           <span className="section-eyebrow">Product Catalog</span>
           <h1>Pipeline Repair &amp; Chemical Injection Products</h1>
           <p>
-            Engineered emergency repair clamps, split sleeves, encapsulation enclosures, and API 675 chemical injection
-            pumps for high-consequence industrial pipelines.
+            Engineered emergency repair clamps, chemical injection pumps, hydraulic torque wrench rentals, and ECITB
+            Mechanical Joint Integrity (Level 1 &amp; Level 3) certified technicians.
           </p>
         </div>
       </section>

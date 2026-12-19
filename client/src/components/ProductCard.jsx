@@ -1,8 +1,28 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function ProductCard({ product, onSelect, showDetails = false }) {
-  const isLogoImage = Boolean(product.image_url && product.image_url.startsWith('/images/'));
+  const images =
+    Array.isArray(product.gallery) && product.gallery.length > 0
+      ? product.gallery
+      : product.image_url
+        ? [product.image_url]
+        : [];
+  const [imgIdx, setImgIdx] = useState(0);
+  const currentImg = images[imgIdx] || product.image_url;
+  const isLogoImage = Boolean(currentImg && (currentImg.includes('logo') || currentImg.includes('texsteam')));
+  const hasGallery = images.length > 1;
+
+  const prevImage = (e) => {
+    e.stopPropagation();
+    setImgIdx((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const nextImage = (e) => {
+    e.stopPropagation();
+    setImgIdx((prev) => (prev + 1) % images.length);
+  };
 
   const mediaHeader = isLogoImage ? (
     <a
@@ -17,7 +37,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
       }}
       title={product.datasheet_url ? `Open ${product.name} PDF` : product.name}
       style={{
-        height: showDetails ? '200px' : '190px',
+        height: showDetails ? '210px' : '195px',
         background: '#ffffff',
         borderBottom: '1px solid var(--border-color)',
         padding: '18px 20px',
@@ -37,7 +57,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
       </div>
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: '8px' }}>
         <img
-          src={product.image_url}
+          src={currentImg}
           alt={product.name}
           style={{ maxHeight: '112px', maxWidth: '100%', objectFit: 'contain', display: 'block' }}
         />
@@ -45,21 +65,119 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
     </a>
   ) : (
     <div
+      onClick={() => onSelect(product)}
       style={{
-        height: showDetails ? '200px' : '190px',
-        background: `linear-gradient(to top, rgba(7,27,52,0.86), rgba(7,27,52,0.12)), url('${product.image_url}') center/cover`,
-        padding: '16px',
+        position: 'relative',
+        height: showDetails ? '220px' : '205px',
+        background: `linear-gradient(to top, rgba(7,27,52,0.82) 0%, rgba(7,27,52,0.1) 55%), url('${currentImg}') center/cover no-repeat`,
+        padding: '14px',
         display: 'flex',
+        flexDirection: 'column',
         justifyContent: 'space-between',
-        alignItems: 'flex-end'
+        cursor: 'pointer'
       }}
     >
-      <span className="badge" style={{ background: '#F97316', color: '#fff' }}>
-        {product.category}
-      </span>
-      {showDetails && product.sub_category && (
-        <span style={{ fontSize: '11px', color: '#e2e8f0', fontWeight: 600 }}>{product.sub_category}</span>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+        {hasGallery ? (
+          <span
+            style={{
+              background: 'rgba(7, 27, 52, 0.78)',
+              color: '#fff',
+              fontSize: '11px',
+              fontWeight: 700,
+              padding: '4px 10px',
+              borderRadius: '999px'
+            }}
+          >
+            Foto {imgIdx + 1} / {images.length}
+          </span>
+        ) : (
+          <span />
+        )}
+      </div>
+
+      {hasGallery && (
+        <>
+          <button
+            type="button"
+            onClick={prevImage}
+            aria-label="Previous photo"
+            style={{
+              position: 'absolute',
+              left: '10px',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              width: '32px',
+              height: '32px',
+              borderRadius: '50%',
+              border: 'none',
+              background: 'rgba(7, 27, 52, 0.75)',
+              color: '#fff',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer'
+            }}
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <button
+            type="button"
+            onClick={nextImage}
+            aria-label="Next photo"
+            style={{
+              position: 'absolute',
+              right: '10px',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              width: '32px',
+              height: '32px',
+              borderRadius: '50%',
+              border: 'none',
+              background: 'rgba(7, 27, 52, 0.75)',
+              color: '#fff',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer'
+            }}
+          >
+            <ChevronRight size={18} />
+          </button>
+        </>
       )}
+
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '8px' }}>
+        <span className="badge" style={{ background: '#F97316', color: '#fff' }}>
+          {product.category}
+        </span>
+        {hasGallery ? (
+          <div style={{ display: 'flex', gap: '5px' }} onClick={(e) => e.stopPropagation()}>
+            {images.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                aria-label={`Photo ${idx + 1}`}
+                onClick={() => setImgIdx(idx)}
+                style={{
+                  width: idx === imgIdx ? '16px' : '7px',
+                  height: '7px',
+                  borderRadius: '999px',
+                  border: 'none',
+                  background: idx === imgIdx ? '#F97316' : 'rgba(255,255,255,0.65)',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease'
+                }}
+              />
+            ))}
+          </div>
+        ) : (
+          showDetails &&
+          product.sub_category && (
+            <span style={{ fontSize: '11px', color: '#e2e8f0', fontWeight: 600 }}>{product.sub_category}</span>
+          )
+        )}
+      </div>
     </div>
   );
 
@@ -83,24 +201,9 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
             product.name
           )}
         </h3>
-        <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '16px', flex: 1 }}>
+        <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '18px', flex: 1 }}>
           {product.short_description}
         </p>
-        <div
-          style={{
-            background: 'var(--bg-subtle)',
-            borderRadius: '8px',
-            padding: '10px 12px',
-            fontSize: '12px',
-            marginBottom: '16px',
-            display: 'grid',
-            gap: '4px'
-          }}
-        >
-          <div><strong>Pressure:</strong> {product.pressure_rating}</div>
-          <div><strong>{showDetails ? 'Size / Flow:' : 'Range:'}</strong> {product.size_range}</div>
-          {showDetails && <div><strong>Standards:</strong> {product.standards}</div>}
-        </div>
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           {product.datasheet_url ? (
@@ -120,7 +223,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
               style={{ flex: 1, padding: '10px 12px', fontSize: '13px' }}
               onClick={() => onSelect(product)}
             >
-              {showDetails ? 'Specs' : 'View Technical Specs'}
+              {showDetails ? 'Details' : 'View Details'}
             </button>
           )}
           {showDetails && (

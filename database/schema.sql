@@ -12,12 +12,7 @@ CREATE TABLE IF NOT EXISTS products (
   id INT AUTO_INCREMENT PRIMARY KEY,
   slug VARCHAR(120) NOT NULL UNIQUE,
   name VARCHAR(180) NOT NULL,
-  category ENUM(
-    'Repair Clamps',
-    'Split Sleeves',
-    'Encapsulation Systems',
-    'Chemical Injection Pumps'
-  ) NOT NULL,
+  category VARCHAR(120) NOT NULL,
   sub_category VARCHAR(120) DEFAULT NULL,
   short_description TEXT NOT NULL,
   full_description TEXT NOT NULL,
@@ -28,6 +23,7 @@ CREATE TABLE IF NOT EXISTS products (
   applications JSON DEFAULT NULL,
   features JSON DEFAULT NULL,
   image_url VARCHAR(500) DEFAULT NULL,
+  gallery JSON DEFAULT NULL,
   datasheet_url VARCHAR(500) DEFAULT NULL,
   is_featured BOOLEAN DEFAULT TRUE,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -45,6 +41,7 @@ CREATE TABLE IF NOT EXISTS projects (
   summary TEXT NOT NULL,
   deliverables JSON DEFAULT NULL,
   image_url VARCHAR(500) DEFAULT NULL,
+  gallery JSON DEFAULT NULL,
   datasheet_url VARCHAR(500) DEFAULT NULL,
   is_featured BOOLEAN DEFAULT TRUE,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP

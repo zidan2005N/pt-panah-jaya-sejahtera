@@ -57,14 +57,13 @@ export default function HomePage() {
   const categories = [
     'All',
     'Repair Clamps',
-    'Split Sleeves',
-    'Encapsulation Systems',
-    'Chemical Injection Pumps'
+    'Chemical Injection Pumps',
+    'Torque Wrench & ECITB'
   ];
 
   const filteredProducts =
     activeCategory === 'All'
-      ? products.slice(0, 6)
+      ? products.slice(0, 8)
       : products.filter((p) => p.category === activeCategory);
 
   const activeService = detailedServices[activeServiceIdx];

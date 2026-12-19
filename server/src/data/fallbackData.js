@@ -12,10 +12,10 @@ export const fallbackProducts = [
       'High-integrity bolted repair clamp designed for rapid leak containment on pressurized oil, gas, and utility pipelines without shutdown.',
     full_description:
       'Engineered for rapid emergency response on offshore and onshore pipelines. Precision-machined split housing with oil- and gas-resistant elastomer seals allows fast installation under live operating pressure, minimizing unplanned downtime and environmental risk.',
-    pressure_rating: 'Up to ANSI Class 600 / 1500 PSI',
-    size_range: '2" to 48" NPS (Custom sizes available)',
+    pressure_rating: null,
+    size_range: null,
     temperature_range: '-29°C to +180°C',
-    standards: 'ASME PCC-2, API, ASTM A216 WCB / A516 Gr.70',
+    standards: null,
     applications: [
       'Pinhole leaks & corrosion defects',
       'Circumferential crack containment',
@@ -28,72 +28,20 @@ export const fallbackProducts = [
       'High-tensile B7/L7 stud bolts with PTFE coating',
       'Hydrostatically tested & full MTR documentation'
     ],
-    image_url:
-      'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=1000&q=80',
+    image_url: '/images/clamp-1.jpg',
+    gallery: [
+      '/images/clamp-1.jpg',
+      '/images/clamp-2.jpg',
+      '/images/clamp-3.jpg',
+      '/images/clamp-4.jpg',
+      '/images/clamp-5.jpg',
+      '/images/clamp-6.jpg'
+    ],
+    datasheet_url: null,
     is_featured: true
   },
   {
     id: 2,
-    slug: 'high-pressure-split-repair-sleeve',
-    name: 'Split Repair Sleeve (Weld / Mechanical)',
-    category: 'Split Sleeves',
-    sub_category: 'Permanent Structural Repair',
-    short_description:
-      'Heavy-duty split repair sleeve providing structural reinforcement and permanent leak containment for damaged or corroded pipe sections.',
-    full_description:
-      'Designed to restore full design pressure integrity on weakened, dented, or externally corroded pipelines. Available in both mechanical bolt-on configurations and weld-plus-ends permanent encapsulation sleeves for critical transmission lines.',
-    pressure_rating: 'Up to ANSI Class 900 / 2200 PSI',
-    size_range: '4" to 56" NPS',
-    temperature_range: '-40°C to +230°C',
-    standards: 'ASME B31.4, ASME B31.8, ASME PCC-2',
-    applications: [
-      'External & internal corrosion reinforcement',
-      'Girth weld & seam defect repair',
-      'Subsea & buried transmission lines',
-      'High-pressure gas & crude headers'
-    ],
-    features: [
-      'Full structural load transfer capability',
-      'Optional seal-welding capability for permanent repair',
-      'Lifting lugs & vent/injection ports included',
-      '100% NDE & hydrotest verified'
-    ],
-    image_url:
-      'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80',
-    is_featured: true
-  },
-  {
-    id: 3,
-    slug: 'flange-valve-encapsulation-system',
-    name: 'Flange & Valve Encapsulation System',
-    category: 'Encapsulation Systems',
-    sub_category: 'Custom Engineered Enclosures',
-    short_description:
-      'Custom-engineered pressure-retaining encapsulation boxes for leaking flanges, valves, tees, and irregular pipeline fittings.',
-    full_description:
-      'Tailor-made split encapsulation enclosures manufactured to exact field dimensions for complex piping geometries where standard clamps cannot fit. Designed for live leak sealing and injection-compound compatibility in refineries, LNG plants, and offshore platforms.',
-    pressure_rating: 'Up to ANSI Class 1500',
-    size_range: 'Custom Field-Measured Dimensions',
-    temperature_range: '-20°C to +260°C',
-    standards: 'ASME Sec. VIII Div. 1, ASME PCC-2',
-    applications: [
-      'Leaking flange joints & bonnets',
-      'Tee, elbow & reducer leak sealing',
-      'High-temperature steam & process lines',
-      'LNG & petrochemical process units'
-    ],
-    features: [
-      '3D laser or manual field dimensional verification',
-      'Integrated sealant injection & vent ports',
-      'Custom elastomer or graphite packing',
-      'Full finite element & hydrotest certification'
-    ],
-    image_url:
-      'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1000&q=80',
-    is_featured: true
-  },
-  {
-    id: 4,
     slug: 'custom-engineered-pipeline-accessories',
     name: 'Custom Engineered Clamps & Pipeline Accessories',
     category: 'Repair Clamps',
@@ -102,10 +50,10 @@ export const fallbackProducts = [
       'Bespoke clamps, hot-tap fittings, replacement elastomer seals, B7/L7 bolting kits, and clamp refurbishment spare parts.',
     full_description:
       'Complete range of engineered pipeline repair accessories and OEM-grade replacement components supporting planned maintenance and clamp refurbishment programs across Indonesia.',
-    pressure_rating: 'Project Specific',
-    size_range: '1" to 60" NPS',
+    pressure_rating: null,
+    size_range: null,
     temperature_range: '-40°C to +250°C',
-    standards: 'ASME, ASTM, NACE MR0175',
+    standards: null,
     applications: [
       'Clamp refurbishment spare parts',
       'Elastomer seal kit replacement',
@@ -120,6 +68,8 @@ export const fallbackProducts = [
     ],
     image_url:
       'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1000&q=80',
+    gallery: null,
+    datasheet_url: null,
     is_featured: false
   },
   {
@@ -240,7 +190,72 @@ export const fallbackProducts = [
       'Official Dresser Utility / Texsteam™ Guide PDF'
     ],
     image_url: '/images/texsteam-logo-hd.png',
+    gallery: null,
     datasheet_url: 'https://www.dresserutility.com/wp-content/uploads/NGS-IPG-0001.pdf',
+    is_featured: true
+  },
+  {
+    id: 7,
+    slug: 'rental-hydraulic-torque-wrench',
+    name: 'Rental Hydraulic Torque Wrench',
+    category: 'Torque Wrench & ECITB',
+    sub_category: 'Calibrated Bolting Equipment',
+    short_description:
+      'Calibrated hydraulic torque wrench rental packages (square drive & low-profile) with hydraulic power pack, twin-line hoses, and heavy-duty sockets.',
+    full_description:
+      'Complete calibrated hydraulic torque wrench rental solutions supporting pipeline repair clamp installation, flange bolting, and plant turnaround activities across oil & gas, petrochemical, and power facilities.',
+    pressure_rating: null,
+    size_range: null,
+    temperature_range: null,
+    standards: null,
+    applications: [
+      'Pipeline repair clamp bolt tightening',
+      'High-pressure flange joint assembly',
+      'Turnaround & shutdown bolting',
+      'Offshore & onshore maintenance campaigns'
+    ],
+    features: [
+      'Square drive & low-profile cassette wrenches',
+      'Electric / air-driven hydraulic power packs',
+      'Valid calibration certificates included',
+      'Flexible daily, weekly & project rental'
+    ],
+    image_url:
+      'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=80',
+    gallery: null,
+    datasheet_url: null,
+    is_featured: true
+  },
+  {
+    id: 8,
+    slug: 'ecitb-mechanical-joint-integrity-technician',
+    name: 'Certified Technician Approved ECITB (Mechanical Joint Integrity Level 1 & Level 3)',
+    category: 'Torque Wrench & ECITB',
+    sub_category: 'ECITB MJI Level 1 & Level 3',
+    short_description:
+      'ECITB-approved Mechanical Joint Integrity (MJI) Level 1 & Level 3 technicians for controlled bolting, clamp installation, and joint integrity assurance.',
+    full_description:
+      'Deploy certified, field-experienced technicians holding ECITB Mechanical Joint Integrity (MJI) Level 1 and Level 3 approvals to execute, supervise, and verify leak-free flange and pipeline clamp installations.',
+    pressure_rating: null,
+    size_range: null,
+    temperature_range: null,
+    standards: null,
+    applications: [
+      'ECITB MJI Level 1 controlled bolting execution',
+      'ECITB MJI Level 3 inspection & supervision',
+      'Clamp fit-up & bolt torque verification',
+      'Joint integrity QA/QC & handover documentation'
+    ],
+    features: [
+      'ECITB approved MJI Level 1 & Level 3 personnel',
+      'Torque & tensioning procedure compliance',
+      'Full traceability & joint completion records',
+      'Available for onshore & offshore mobilization'
+    ],
+    image_url:
+      'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80',
+    gallery: null,
+    datasheet_url: null,
     is_featured: true
   }
 ];
