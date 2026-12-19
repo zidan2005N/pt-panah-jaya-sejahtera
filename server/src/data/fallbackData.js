@@ -24,7 +24,7 @@ export const fallbackProducts = [
     ],
     features: [
       'Hinged or two-piece bolted split design',
-      'Buna-N, Viton, or EPDM elastomer seals',
+      'Viton or other elastomer seals',
       'High-tensile B7/L7 stud bolts with PTFE coating',
       'Hydrostatically tested & full MTR documentation'
     ],
@@ -61,7 +61,7 @@ export const fallbackProducts = [
       'Pipe support & reinforcement saddles'
     ],
     features: [
-      'Viton / HNBR / Buna-N molded seals',
+      'Viton or other elastomer molded seals',
       'Xylan / PTFE coated fasteners',
       'Traceable heat numbers & MTC',
       'Fast emergency fabrication turnaround'

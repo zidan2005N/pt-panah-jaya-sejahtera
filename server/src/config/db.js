@@ -193,8 +193,15 @@ export async function ensureTablesAndSeed() {
       const clamp = fallbackProducts.find((p) => p.slug === 'emergency-pipeline-repair-clamp');
       if (clamp) {
         await conn.query(
-          'UPDATE products SET image_url = ?, gallery = ?, pressure_rating = NULL, size_range = NULL, standards = NULL WHERE slug = ?',
-          [clamp.image_url, JSON.stringify(clamp.gallery), clamp.slug]
+          'UPDATE products SET image_url = ?, gallery = ?, features = ?, pressure_rating = NULL, size_range = NULL, standards = NULL WHERE slug = ?',
+          [clamp.image_url, JSON.stringify(clamp.gallery), JSON.stringify(clamp.features), clamp.slug]
+        );
+      }
+      const accessories = fallbackProducts.find((p) => p.slug === 'custom-engineered-pipeline-accessories');
+      if (accessories) {
+        await conn.query(
+          'UPDATE products SET features = ?, pressure_rating = NULL, size_range = NULL, standards = NULL WHERE slug = ?',
+          [JSON.stringify(accessories.features), accessories.slug]
         );
       }
       for (const slug of [
