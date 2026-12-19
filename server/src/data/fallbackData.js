@@ -98,8 +98,14 @@ export const fallbackProducts = [
       'Manual or 4-20mA automatic stroke control',
       'Low maintenance & spare-part availability'
     ],
-    image_url:
-      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
+    image_url: '/images/pump-1.jpg',
+    gallery: [
+      '/images/pump-1.jpg',
+      '/images/pump-2.jpg',
+      '/images/pump-3.jpg',
+      '/images/pump-4.jpg'
+    ],
+    datasheet_url: null,
     is_featured: true
   },
   {

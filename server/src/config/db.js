@@ -204,6 +204,13 @@ export async function ensureTablesAndSeed() {
           [JSON.stringify(accessories.features), accessories.slug]
         );
       }
+      const mechPump = fallbackProducts.find((p) => p.slug === 'mechanical-diaphragm-injection-pump');
+      if (mechPump) {
+        await conn.query(
+          'UPDATE products SET image_url = ?, gallery = ? WHERE slug = ?',
+          [mechPump.image_url, JSON.stringify(mechPump.gallery), mechPump.slug]
+        );
+      }
       for (const slug of [
         'texsteam-chemical-injection-pump',
         'rental-hydraulic-torque-wrench',

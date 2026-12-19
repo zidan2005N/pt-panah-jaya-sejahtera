@@ -60,8 +60,8 @@ INSERT INTO products (
   NULL,
   '["Corrosion inhibitor injection", "Scale inhibitor injection", "Biocide & water treatment dosing", "Cooling tower & utility skids"]',
   '["±1% steady-state metering accuracy", "SS316L, PVC, PVDF, or Alloy liquid ends", "Manual or 4-20mA automatic stroke control", "Low maintenance & spare-part availability"]',
-  'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
-  NULL,
+  '/images/pump-1.jpg',
+  '["/images/pump-1.jpg", "/images/pump-2.jpg", "/images/pump-3.jpg", "/images/pump-4.jpg"]',
   NULL,
   TRUE
 ),
