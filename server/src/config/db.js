@@ -239,6 +239,7 @@ export async function ensureTablesAndSeed() {
                applications = VALUES(applications),
                features = VALUES(features),
                image_url = VALUES(image_url),
+               gallery = VALUES(gallery),
                datasheet_url = VALUES(datasheet_url)`,
             [
               prod.slug, prod.name, prod.category, prod.sub_category, prod.short_description, prod.full_description,

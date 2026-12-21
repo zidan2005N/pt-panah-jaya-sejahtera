@@ -152,9 +152,8 @@ export const fallbackProducts = [
       'Valid calibration certificates included',
       'Flexible daily, weekly & project rental'
     ],
-    image_url:
-      'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=80',
-    gallery: null,
+    image_url: '/images/rental-hydraulic-torque-wrench.jpg',
+    gallery: ['/images/rental-hydraulic-torque-wrench.jpg'],
     datasheet_url: null,
     is_featured: true
   },

@@ -96,8 +96,8 @@ INSERT INTO products (
   NULL,
   '["Pipeline repair clamp bolt tightening", "High-pressure flange joint assembly", "Turnaround & shutdown bolting", "Offshore & onshore maintenance campaigns"]',
   '["Square drive & low-profile cassette wrenches", "Electric / air-driven hydraulic power packs", "Valid calibration certificates included", "Flexible daily, weekly & project rental"]',
-  'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=80',
-  NULL,
+  '/images/rental-hydraulic-torque-wrench.jpg',
+  '["/images/rental-hydraulic-torque-wrench.jpg"]',
   NULL,
   TRUE
 ),
