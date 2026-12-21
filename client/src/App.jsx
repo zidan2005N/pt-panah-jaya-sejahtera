@@ -29,7 +29,10 @@ export default function App() {
     };
 
     const preventImageContextMenu = (event) => {
-      if (event.target instanceof HTMLImageElement) {
+      if (
+        event.target instanceof HTMLImageElement ||
+        event.target instanceof Element && event.target.closest('img, .card')
+      ) {
         event.preventDefault();
       }
     };

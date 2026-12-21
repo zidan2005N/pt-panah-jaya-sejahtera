@@ -68,6 +68,9 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
         <img
           src={currentImg}
           alt={product.name}
+          draggable="false"
+          onContextMenu={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
           style={{ maxHeight: '112px', maxWidth: '100%', objectFit: 'contain', display: 'block' }}
         />
       </div>
@@ -94,6 +97,9 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
           key={src}
           src={src}
           alt={`${product.name} ${idx + 1}`}
+          draggable="false"
+          onContextMenu={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
           style={{
             position: 'absolute',
             inset: 0,
