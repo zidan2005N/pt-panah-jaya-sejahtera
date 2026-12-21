@@ -187,6 +187,22 @@ export async function ensureTablesAndSeed() {
       console.log(`✅ Auto-seeded MySQL database "${resolved.database}".`);
     } else {
       // Sync revisions for existing MySQL databases (Railway / local)
+      const firstProject = fallbackProjects.find((project) => project.id === 1);
+      if (firstProject) {
+        await conn.query(
+          `UPDATE projects
+           SET title = ?, location = ?, year = ?, summary = ?, deliverables = ?
+           WHERE title LIKE '%Clamp Refurbishment%Recertification%'
+              OR title = 'Onshore Repair Clamp 32" Refurbishment at PJS Workshop 2021'`,
+          [
+            firstProject.title,
+            firstProject.location,
+            firstProject.year,
+            firstProject.summary,
+            JSON.stringify(firstProject.deliverables)
+          ]
+        );
+      }
       await conn.query(
         "DELETE FROM products WHERE slug IN ('high-pressure-split-repair-sleeve', 'flange-valve-encapsulation-system', 'hydraulic-diaphragm-metering-pump', 'plunger-piston-chemical-injection-pump', 'mechanical-diaphragm-injection-pump')"
       );

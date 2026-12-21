@@ -106,13 +106,13 @@ INSERT INTO projects (
   title, client_sector, service_type, location, year, summary, deliverables, image_url, is_featured
 ) VALUES
 (
-  'Offshore Gas Pipeline 24" Clamp Refurbishment & Recertification',
+  'Onshore Repair Clamp 32" Refurbishment at PJS Workshop 2021',
   'Oil & Gas',
   'Clamp Refurbishment',
-  'East Kalimantan Offshore',
-  '2025',
-  'Full workshop refurbishment of 14 units of 24-inch ANSI 600 emergency repair clamps including sandblasting, coating, elastomer seal replacement, new B7 bolting, and hydrostatic recertification.',
-  '["Incoming & Dimensional Inspection Report", "SA 2.5 Sandblasting & Marine Epoxy Coating", "Viton Seal & Stud Replacement", "Hydrostatic Test & Material Traceability Dossier"]',
+  'Jakarta',
+  '2021',
+  'Full workshop refurbishment of 1 unit of PLIDCO S+S 32" x 14" MAOP 1000 PSIG emergency repair clamps including sandblasting, coating, elastomer seal replacement, new bolting.',
+  '["Sandblasting & Painting", "Material Traceability Dossier"]',
   'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1000&q=80',
   TRUE
 ),
