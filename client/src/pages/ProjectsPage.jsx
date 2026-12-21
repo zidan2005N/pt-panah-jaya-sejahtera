@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { MapPin, Calendar, CheckCircle2, ArrowRight } from 'lucide-react';
 import { api } from '../api/client';
 import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../data/translations';
 
 const sectors = ['All', 'Oil & Gas', 'Petrochemical', 'LNG Facilities', 'Power Generation', 'Water & Industrial'];
 
 export default function ProjectsPage() {
   const { language } = useLanguage();
+  const t = translations[language];
   const [sector, setSector] = useState('All');
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -26,13 +28,11 @@ export default function ProjectsPage() {
       <section className="page-banner">
         <div className="container">
           <span className="section-eyebrow">
-            {language === 'id' ? 'Portofolio & Studi Kasus' : 'Portfolio & Case Studies'}
+            {t.portfolio}
           </span>
-          <h1>{language === 'id' ? 'Proyek & Rekam Jejak Lapangan' : 'Projects & Field Track Record'}</h1>
+          <h1>{t.projectTitle}</h1>
           <p>
-            {language === 'id'
-              ? 'Proyek supply repair clamp, refurbishment workshop, inspeksi instalasi, dan pompa chemical injection yang telah diselesaikan di seluruh Indonesia.'
-              : 'Selected pipeline repair clamp supply, workshop refurbishment, installation inspection, and chemical injection pump projects delivered across Indonesia.'}
+            {t.projectDesc}
           </p>
         </div>
       </section>
@@ -55,7 +55,7 @@ export default function ProjectsPage() {
 
           {loading ? (
             <div style={{ textAlign: 'center', padding: '50px', color: 'var(--text-muted)' }}>
-              Loading projects...
+              {t.loadingProjects}
             </div>
           ) : (
             <div className="grid-2">
@@ -78,7 +78,7 @@ export default function ProjectsPage() {
                     <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '18px' }}>{proj.summary}</p>
                     <div style={{ background: 'var(--bg-subtle)', borderRadius: '10px', padding: '14px', marginTop: 'auto' }}>
                       <div style={{ fontSize: '12px', fontWeight: 700, marginBottom: '8px', color: '#F97316' }}>
-                        KEY DELIVERABLES
+                        {t.keyDeliverables}
                       </div>
                       <ul className="check-list" style={{ gap: '6px' }}>
                         {(proj.deliverables || []).map((del) => (
@@ -97,15 +97,13 @@ export default function ProjectsPage() {
 
           <div className="card" style={{ marginTop: '48px', padding: '32px', textAlign: 'center', background: 'var(--bg-subtle)' }}>
             <h3 style={{ fontSize: '22px', marginBottom: '8px' }}>
-              {language === 'id'
-                ? 'Merencanakan Program Maintenance atau Refurbishment Pipa?'
-                : 'Planning a Pipeline Maintenance or Refurbishment Campaign?'}
+              {t.projectCtaTitle}
             </h3>
             <p style={{ color: 'var(--text-muted)', marginBottom: '20px' }}>
-              Share your pipeline diameter, pressure class, or chemical injection duty with our team for a prompt proposal.
+              {t.projectCta}
             </p>
             <Link to="/contact" className="btn btn-primary">
-              Request Project Consultation <ArrowRight size={16} />
+              {t.projectConsult} <ArrowRight size={16} />
             </Link>
           </div>
         </div>

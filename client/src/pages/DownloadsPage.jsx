@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import { FileText, Download, ExternalLink, BarChart3 } from 'lucide-react';
 import { api } from '../api/client';
+import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../data/translations';
 
 export default function DownloadsPage() {
+  const { language } = useLanguage();
+  const t = translations[language];
   const [downloads, setDownloads] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -31,11 +35,10 @@ export default function DownloadsPage() {
     <>
       <section className="page-banner">
         <div className="container">
-          <span className="section-eyebrow">Technical Documentation</span>
-          <h1>Download Center</h1>
+          <span className="section-eyebrow">{language === 'id' ? 'Dokumentasi Teknis' : 'Technical Documentation'}</span>
+          <h1>{t.downloadTitle}</h1>
           <p>
-            Access PT. Panah Jaya Sejahtera corporate profile, product catalog, and clamp refurbishment &amp; inspection
-            brochures (ready to print or save as PDF).
+            {t.downloadDesc}
           </p>
         </div>
       </section>
@@ -44,7 +47,7 @@ export default function DownloadsPage() {
         <div className="container">
           {loading ? (
             <div style={{ textAlign: 'center', padding: '50px', color: 'var(--text-muted)' }}>
-              Loading documents...
+              {t.loadingDocs}
             </div>
           ) : (
             <div className="grid-3">
@@ -100,7 +103,7 @@ export default function DownloadsPage() {
                       style={{ flex: 1, fontSize: '14px' }}
                       onClick={() => handleOpenDocument(doc)}
                     >
-                      <Download size={16} /> Open / Print PDF
+                      <Download size={16} /> {t.openPrint}
                     </button>
                     <a
                       href={doc.file_url}

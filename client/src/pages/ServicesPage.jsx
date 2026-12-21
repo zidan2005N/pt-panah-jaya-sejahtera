@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight, ShieldCheck, Wrench, SearchCheck, HardHat, Droplets } from 'lucide-react';
 import { detailedServices, executionFlow } from '../data/siteContent';
 import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
+import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../data/translations';
 
 const icons = [Wrench, ShieldCheck, SearchCheck, HardHat, Droplets];
 
@@ -18,15 +20,16 @@ const refurbishmentFacilityImages = [
 ];
 
 export default function ServicesPage() {
+  const { language } = useLanguage();
+  const t = translations[language];
   return (
     <>
       <section className="page-banner">
         <div className="container">
-          <span className="section-eyebrow">Engineering &amp; Field Capabilities</span>
-          <h1>Our Services</h1>
+          <span className="section-eyebrow">{t.servicesEyebrow}</span>
+          <h1>{t.servicesTitle}</h1>
           <p>
-            Comprehensive pipeline maintenance support: Repair Clamp Supply, Workshop Clamp Refurbishment, Installation
-            Inspection, On-Site Supervision, and Chemical Injection Pump Supply.
+            {t.servicesDesc}
           </p>
         </div>
       </section>
@@ -36,8 +39,8 @@ export default function ServicesPage() {
           <PlidcoPartnerBanner />
           <div className="card" style={{ padding: '28px', borderTop: '4px solid #F97316' }}>
             <div className="section-header" style={{ marginBottom: '24px' }}>
-              <span className="section-eyebrow">Refurbishment Facility</span>
-              <h2 className="section-title">PLIDCO® Authorised Refurbishment Service Centre</h2>
+              <span className="section-eyebrow">{language === 'id' ? 'Fasilitas Refurbishment' : 'Refurbishment Facility'}</span>
+              <h2 className="section-title">{t.facilityTitle}</h2>
             </div>
             <div className="grid-3" style={{ gap: '16px' }}>
               {refurbishmentFacilityImages.map((image, index) => (
@@ -106,7 +109,7 @@ export default function ServicesPage() {
                     </div>
                   </div>
                   <Link to={`/contact?service=${encodeURIComponent(srv.title)}`} className="btn btn-primary">
-                    Request Quotation <ArrowRight size={16} />
+                    {t.serviceQuotation} <ArrowRight size={16} />
                   </Link>
                 </div>
 
@@ -146,8 +149,8 @@ export default function ServicesPage() {
       <section className="section-pad" style={{ background: 'var(--bg-subtle)' }}>
         <div className="container">
           <div className="section-header">
-            <span className="section-eyebrow">Execution Workflow</span>
-            <h2 className="section-title">Project Execution Flow</h2>
+            <span className="section-eyebrow">{language === 'id' ? 'Alur Pelaksanaan' : 'Execution Workflow'}</span>
+            <h2 className="section-title">{t.executionTitle}</h2>
           </div>
           <div className="grid-3">
             {executionFlow.map((step) => (

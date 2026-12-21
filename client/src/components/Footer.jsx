@@ -3,8 +3,10 @@ import { Mail, Phone, Globe, MapPin } from 'lucide-react';
 import Logo from './Logo';
 import PlidcoPartnerBanner from './PlidcoPartnerBanner';
 import { companyInfo } from '../data/siteContent';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Footer() {
+  const { language } = useLanguage();
   return (
     <footer
       style={{
@@ -28,8 +30,9 @@ export default function Footer() {
           <div>
             <Logo lightText />
             <p style={{ marginTop: '16px', fontSize: '14px', color: '#94a3b8' }}>
-              {companyInfo.positioning}. Supporting Oil &amp; Gas, Petrochemical, LNG, Power Generation, and Industrial
-              facilities across Indonesia.
+              {language === 'id'
+                ? 'Mitra tepercaya untuk integritas pipa, chemical injection, dan solusi sambungan mekanik. Mendukung fasilitas Oil & Gas, Petrokimia, LNG, Pembangkitan Tenaga, dan industri di Indonesia.'
+                : `${companyInfo.positioning}. Supporting Oil & Gas, Petrochemical, LNG, Power Generation, and Industrial facilities across Indonesia.`}
             </p>
             <p style={{ marginTop: '12px', fontSize: '13px', fontStyle: 'italic', color: '#fdba74' }}>
               &ldquo;{companyInfo.tagline}&rdquo;
@@ -38,19 +41,23 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 style={{ color: '#fff', fontSize: '15px', marginBottom: '14px' }}>Navigation</h4>
+            <h4 style={{ color: '#fff', fontSize: '15px', marginBottom: '14px' }}>
+              {language === 'id' ? 'Navigasi' : 'Navigation'}
+            </h4>
             <ul style={{ listStyle: 'none', display: 'grid', gap: '8px', fontSize: '14px' }}>
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/products">Products Catalog</Link></li>
-              <li><Link to="/services">Services &amp; Capabilities</Link></li>
-              <li><Link to="/projects">Project Portfolio</Link></li>
-              <li><Link to="/downloads">Download Center</Link></li>
+              <li><Link to="/">{language === 'id' ? 'Beranda' : 'Home'}</Link></li>
+              <li><Link to="/about">{language === 'id' ? 'Tentang Kami' : 'About Us'}</Link></li>
+              <li><Link to="/products">{language === 'id' ? 'Katalog Produk' : 'Products Catalog'}</Link></li>
+              <li><Link to="/services">{language === 'id' ? 'Layanan & Kemampuan' : 'Services & Capabilities'}</Link></li>
+              <li><Link to="/projects">{language === 'id' ? 'Portofolio Proyek' : 'Project Portfolio'}</Link></li>
+              <li><Link to="/downloads">{language === 'id' ? 'Pusat Unduhan' : 'Download Center'}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 style={{ color: '#fff', fontSize: '15px', marginBottom: '14px' }}>Core Solutions</h4>
+            <h4 style={{ color: '#fff', fontSize: '15px', marginBottom: '14px' }}>
+              {language === 'id' ? 'Solusi Utama' : 'Core Solutions'}
+            </h4>
             <ul style={{ listStyle: 'none', display: 'grid', gap: '8px', fontSize: '14px', color: '#94a3b8' }}>
               <li><Link to="/products?category=Repair+Clamps">Pipeline Repair Clamps</Link></li>
               <li><Link to="/services#clamp-refurbishment">Clamp Refurbishment</Link></li>
@@ -61,7 +68,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 style={{ color: '#fff', fontSize: '15px', marginBottom: '14px' }}>Contact Office</h4>
+            <h4 style={{ color: '#fff', fontSize: '15px', marginBottom: '14px' }}>
+              {language === 'id' ? 'Kontak Kantor' : 'Contact Office'}
+            </h4>
             <ul style={{ listStyle: 'none', display: 'grid', gap: '10px', fontSize: '14px' }}>
               <li style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
                 <MapPin size={16} color="#F97316" style={{ flexShrink: 0, marginTop: '3px' }} />

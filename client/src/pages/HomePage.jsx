@@ -32,6 +32,7 @@ import ProductModal from '../components/ProductModal';
 import ProductCard from '../components/ProductCard';
 import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../data/translations';
 
 const serviceIcons = [Wrench, Settings2, SearchCheck, HardHat, Droplets];
 const industryIcons = [Flame, Factory, Building2, Zap, Waves, Settings2];
@@ -61,6 +62,7 @@ const coreSolutions = [
 
 export default function HomePage() {
   const { language } = useLanguage();
+  const t = translations[language];
   const [products, setProducts] = useState([]);
   const [projects, setProjects] = useState([]);
   const [activeCategory, setActiveCategory] = useState('All');
@@ -118,17 +120,17 @@ export default function HomePage() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
               <Link to="/contact" className="btn btn-primary">
-                Request Quotation <ArrowRight size={17} />
+                {t.request} <ArrowRight size={17} />
               </Link>
               <Link to="/products" className="btn btn-outline-light">
-                Explore Products
+                {t.explore}
               </Link>
             </div>
           </div>
 
           <div className="hero-highlights-panel">
             <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.12em', color: '#F97316', marginBottom: '12px' }}>
-              WHY CHOOSE US
+              {t.why}
             </div>
             <h3 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '18px' }}>
               {companyInfo.positioning}
@@ -203,9 +205,11 @@ export default function HomePage() {
           </div>
 
           <div>
-            <span className="section-eyebrow">About Us</span>
+            <span className="section-eyebrow">{t.about}</span>
             <h2 className="section-title" style={{ textAlign: 'left' }}>
-              Your Trusted Partner in Pipeline Integrity, Chemical Injection &amp; Mechanical Joint Solutions
+              {language === 'id'
+                ? 'Mitra Tepercaya Anda untuk Integritas Pipa, Chemical Injection & Solusi Sambungan Mekanik'
+                : 'Your Trusted Partner in Pipeline Integrity, Chemical Injection & Mechanical Joint Solutions'}
             </h2>
             <p style={{ color: 'var(--text-muted)', marginBottom: '16px' }}>
               <strong>PT Panah Jaya Sejahtera (PJS)</strong> is an Indonesian industrial equipment supplier and technical
@@ -273,7 +277,7 @@ export default function HomePage() {
       <section className="section-pad" style={{ background: 'var(--bg-subtle)' }}>
         <div className="container">
           <div className="section-header">
-            <span className="section-eyebrow">Our Services</span>
+            <span className="section-eyebrow">{t.services}</span>
             <h2 className="section-title">Integrated Pipeline &amp; Chemical Dosing Services</h2>
             <p className="section-subtitle">
               From emergency repair clamp supply and workshop refurbishment to independent field inspection and
@@ -380,7 +384,7 @@ export default function HomePage() {
       <section className="section-pad">
         <div className="container">
           <div className="section-header">
-            <span className="section-eyebrow">Product Portfolio</span>
+            <span className="section-eyebrow">{language === 'id' ? 'Portofolio Produk' : 'Product Portfolio'}</span>
             <h2 className="section-title">Pipeline Repair &amp; Chemical Injection Products</h2>
             <p className="section-subtitle">
               Filter our engineered product lines stored in our MySQL catalog. Click any product for full technical
@@ -420,7 +424,7 @@ export default function HomePage() {
       <section className="section-pad" style={{ background: '#071B34', color: '#fff' }}>
         <div className="container">
           <div className="section-header">
-            <span className="section-eyebrow">Industries We Serve</span>
+            <span className="section-eyebrow">{language === 'id' ? 'Industri yang Kami Layani' : 'Industries We Serve'}</span>
             <h2 className="section-title" style={{ color: '#fff' }}>
               Built for High-Consequence Industrial Sectors
             </h2>
@@ -503,7 +507,7 @@ export default function HomePage() {
         <section className="section-pad" style={{ background: 'var(--bg-subtle)' }}>
           <div className="container">
             <div className="section-header">
-              <span className="section-eyebrow">Track Record</span>
+              <span className="section-eyebrow">{language === 'id' ? 'Rekam Jejak' : 'Track Record'}</span>
               <h2 className="section-title">Featured Field &amp; Workshop Projects</h2>
             </div>
 

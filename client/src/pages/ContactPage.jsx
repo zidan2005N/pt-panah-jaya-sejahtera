@@ -3,8 +3,12 @@ import { useSearchParams } from 'react-router-dom';
 import { Mail, Phone, Globe, Send, CheckCircle2, AlertCircle, MessageCircle } from 'lucide-react';
 import { api } from '../api/client';
 import { companyInfo } from '../data/siteContent';
+import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../data/translations';
 
 export default function ContactPage() {
+  const { language } = useLanguage();
+  const t = translations[language];
   const [searchParams] = useSearchParams();
   const initialProduct = searchParams.get('product') || '';
   const initialService = searchParams.get('service') || 'Pipeline Repair Clamp Supply';
@@ -59,7 +63,7 @@ export default function ContactPage() {
         message: ''
       });
     } catch (err) {
-      setError(err.message || 'Failed to submit inquiry.');
+      setError(err.message || (language === 'id' ? 'Gagal mengirim permintaan.' : 'Failed to submit inquiry.'));
     } finally {
       setSubmitting(false);
     }
@@ -69,11 +73,10 @@ export default function ContactPage() {
     <>
       <section className="page-banner">
         <div className="container">
-          <span className="section-eyebrow">Request For Quotation &amp; Support</span>
-          <h1>Contact Us</h1>
+          <span className="section-eyebrow">{language === 'id' ? 'Permintaan Penawaran & Dukungan' : 'Request For Quotation & Support'}</span>
+          <h1>{t.contactTitle}</h1>
           <p>
-            Need emergency repair clamps, refurbishment services, installation inspection, or chemical injection pump
-            systems? Submit your technical inquiry directly to our engineering &amp; sales team.
+            {t.contactDesc}
           </p>
         </div>
       </section>
@@ -92,7 +95,7 @@ export default function ContactPage() {
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                   <Mail size={20} color="#F97316" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '14px' }}>Sales &amp; Engineering Email</div>
+                    <div style={{ fontWeight: 700, fontSize: '14px' }}>{language === 'id' ? 'Email Sales & Engineering' : 'Sales & Engineering Email'}</div>
                     <a href={`mailto:${companyInfo.email}`} style={{ fontSize: '14px', color: '#F97316', fontWeight: 600 }}>
                       {companyInfo.email}
                     </a>
@@ -101,14 +104,14 @@ export default function ContactPage() {
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                   <Globe size={20} color="#F97316" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '14px' }}>Official Website</div>
+                    <div style={{ fontWeight: 700, fontSize: '14px' }}>{language === 'id' ? 'Website Resmi' : 'Official Website'}</div>
                     <div style={{ fontSize: '14px', color: 'var(--text-muted)' }}>{companyInfo.website}</div>
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                   <Phone size={20} color="#F97316" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '14px' }}>Direct Hotline</div>
+                    <div style={{ fontWeight: 700, fontSize: '14px' }}>{language === 'id' ? 'Hotline Langsung' : 'Direct Hotline'}</div>
                     <div style={{ fontSize: '14px', color: 'var(--text-muted)' }}>{companyInfo.phone}</div>
                   </div>
                 </div>
@@ -136,16 +139,16 @@ export default function ContactPage() {
                 className="btn btn-primary"
                 style={{ background: '#25d366' }}
               >
-                <MessageCircle size={17} /> Chat on WhatsApp Now
+                <MessageCircle size={17} /> {language === 'id' ? 'Chat WhatsApp Sekarang' : 'Chat on WhatsApp Now'}
               </a>
             </div>
           </div>
 
           {/* RFQ Form */}
           <div className="card" style={{ padding: '34px' }}>
-            <h2 style={{ fontSize: '24px', marginBottom: '6px' }}>Request Quotation (RFQ)</h2>
+            <h2 style={{ fontSize: '24px', marginBottom: '6px' }}>{t.rfqTitle}</h2>
             <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '24px' }}>
-              All inquiries are logged into our MySQL RFQ database for fast engineering review.
+              {t.rfqDesc}
             </p>
 
             {result && (
@@ -194,7 +197,7 @@ export default function ContactPage() {
             <form onSubmit={handleSubmit}>
               <div className="grid-2" style={{ gap: '14px' }}>
                 <div className="form-group">
-                  <label className="form-label">Company Name *</label>
+                  <label className="form-label">{language === 'id' ? 'Nama Perusahaan *' : 'Company Name *'}</label>
                   <input
                     type="text"
                     name="company_name"
@@ -247,7 +250,7 @@ export default function ContactPage() {
 
               <div className="grid-2" style={{ gap: '14px' }}>
                 <div className="form-group">
-                  <label className="form-label">Industry Sector</label>
+                  <label className="form-label">{language === 'id' ? 'Sektor Industri' : 'Industry Sector'}</label>
                   <select name="industry" className="form-control" value={form.industry} onChange={handleChange}>
                     <option>Oil &amp; Gas</option>
                     <option>Petrochemical</option>
@@ -299,7 +302,7 @@ export default function ContactPage() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Technical Details / Inquiry Message *</label>
+                <label className="form-label">{language === 'id' ? 'Detail Teknis / Pesan Permintaan *' : 'Technical Details / Inquiry Message *'}</label>
                 <textarea
                   name="message"
                   rows="5"
@@ -312,7 +315,9 @@ export default function ContactPage() {
               </div>
 
               <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={submitting}>
-                <Send size={16} /> {submitting ? 'Submitting Inquiry...' : 'Submit Inquiry / Request Quotation'}
+                <Send size={16} /> {submitting
+                  ? (language === 'id' ? 'Mengirim Permintaan...' : 'Submitting Inquiry...')
+                  : (language === 'id' ? 'Kirim Permintaan / Minta Penawaran' : 'Submit Inquiry / Request Quotation')}
               </button>
             </form>
           </div>
