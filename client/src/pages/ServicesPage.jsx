@@ -7,7 +7,7 @@ const icons = [Wrench, ShieldCheck, SearchCheck, HardHat, Droplets];
 
 const refurbishmentFacilityImages = [
   {
-    src: '/images/plidco-authorised-refurbishment-exterior-v3.jpg',
+    src: '/images/plidco-authorised-refurbishment-exterior-v4.jpg',
     title: 'PLIDCO Authorised Refurbishment Service Centre Exterior'
   },
   { src: '/images/refurb-2.jpg', title: 'Main Refurbishment Workshop Bay' },

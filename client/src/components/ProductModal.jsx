@@ -41,6 +41,7 @@ export default function ProductModal({ product, onClose }) {
     (currentImg.includes('authorised-refurbishment-centre') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v2') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v3') ||
+      currentImg.includes('plidco-authorised-refurbishment-exterior-v4') ||
       currentImg.includes('about-plidco-facility'))
   );
 
