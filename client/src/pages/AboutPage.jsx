@@ -1,15 +1,54 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight, ShieldCheck, Target, Compass } from 'lucide-react';
-import { companyInfo, whyChoosePjs, industriesServed } from '../data/siteContent';
+import { whyChoosePjs, industriesServed } from '../data/siteContent';
 
 export default function AboutPage() {
+  const coreSolutions = [
+    {
+      number: '01',
+      title: 'PLIDCO Pipeline Repair & Maintenance',
+      items: [
+        'Pipeline repair clamps and sleeves',
+        'Emergency pipeline repair solutions',
+        'Authorized PLIDCO refurbishment services'
+      ]
+    },
+    {
+      number: '02',
+      title: 'Texsteam Chemical Injection Pumps',
+      items: [
+        'Chemical injection pumps',
+        'Replacement spare parts',
+        'Chemical dosing equipment'
+      ]
+    },
+    {
+      number: '03',
+      title: 'Hydraulic Torque Wrench Rental',
+      items: [
+        'Hydraulic torque wrench rental',
+        'Equipment for controlled bolting',
+        'Industrial maintenance support'
+      ]
+    },
+    {
+      number: '04',
+      title: 'ECITB Mechanical Joint Integrity Technicians',
+      items: [
+        'ECITB MJI Level 1 and Level 3 personnel, as specified',
+        'Controlled bolting support',
+        'Flange and mechanical joint integrity services'
+      ]
+    }
+  ];
+
   return (
     <>
       <section className="page-banner">
         <div className="container">
           <span className="section-eyebrow">Corporate Overview</span>
-          <h1>About PT. Panah Jaya Sejahtera</h1>
-          <p>{companyInfo.positioning} — delivering reliability for critical industrial assets across Indonesia.</p>
+          <h1>Reliable Solutions. Stronger Operations.</h1>
+          <p>About PT Panah Jaya Sejahtera</p>
         </div>
       </section>
 
@@ -18,17 +57,15 @@ export default function AboutPage() {
           <div>
             <span className="section-eyebrow">Who We Are</span>
             <h2 className="section-title" style={{ textAlign: 'left' }}>
-              Protecting Pipeline Integrity, Delivering Reliable Engineering Solutions
+              Your Trusted Partner in Pipeline Integrity, Chemical Injection &amp; Mechanical Joint Solutions.
             </h2>
             <p style={{ color: 'var(--text-muted)', marginBottom: '16px' }}>
-              PT. Panah Jaya Sejahtera (PJS) is an Indonesian engineering and industrial services company specializing in
-              pipeline repair solutions, clamp refurbishment, installation inspection services, installation supervision,
-              and chemical injection pump systems.
+              PT Panah Jaya Sejahtera (PJS) is an Indonesian industrial equipment supplier and technical service provider
+              specializing in pipeline integrity, chemical injection systems, and mechanical joint maintenance.
             </p>
             <p style={{ color: 'var(--text-muted)', marginBottom: '22px' }}>
-              We partner with Oil &amp; Gas operators, EPC contractors, Petrochemical plants, LNG facilities, Power
-              Plants, and Water Treatment utilities to safeguard critical assets, eliminate unplanned shutdowns, and
-              extend equipment lifecycle through structured refurbishment programs.
+              We provide integrated products and technical services for onshore and offshore oil &amp; gas operations,
+              petrochemical facilities, and industrial applications.
             </p>
             <ul className="check-list" style={{ marginBottom: '28px' }}>
               {[
@@ -82,6 +119,34 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section-pad" style={{ background: 'var(--bg-subtle)' }}>
+        <div className="container">
+          <div className="section-header">
+            <span className="section-eyebrow">Our Four Core Solutions</span>
+            <h2 className="section-title">Integrated Solutions for Critical Industrial Operations</h2>
+          </div>
+          <div className="grid-4 core-solutions-grid">
+            {coreSolutions.map((solution) => (
+              <div key={solution.number} className="card core-solution-card">
+                <span className="core-solution-number">{solution.number}</span>
+                <h3>{solution.title}</h3>
+                <ul className="check-list">
+                  {solution.items.map((item) => (
+                    <li key={item}>
+                      <CheckCircle2 size={16} color="#F97316" style={{ flexShrink: 0 }} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="core-solutions-note">
+            ECITB&apos;s official standards include controlled bolting techniques for mechanical joints.
+          </p>
         </div>
       </section>
 
