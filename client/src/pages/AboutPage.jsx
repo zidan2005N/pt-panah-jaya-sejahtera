@@ -67,19 +67,29 @@ export default function AboutPage() {
               We provide integrated products and technical services for onshore and offshore oil &amp; gas operations,
               petrochemical facilities, and industrial applications.
             </p>
-            <ul className="check-list" style={{ marginBottom: '28px' }}>
-              {[
-                'Integrated product supply & technical field service under one roof',
-                'Workshop clamp refurbishment with hydrostatic test & MTR traceability',
-                'Independent installation inspection & calibrated bolt torque validation',
-                'API 675 & industrial chemical injection metering pump expertise'
-              ].map((item) => (
-                <li key={item}>
-                  <CheckCircle2 size={18} color="#F97316" style={{ flexShrink: 0 }} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <div style={{ marginBottom: '28px' }}>
+              <h3 style={{ fontSize: '18px', marginBottom: '14px' }}>Our Four Core Solutions</h3>
+              <div style={{ display: 'grid', gap: '10px' }}>
+                {coreSolutions.map((solution) => (
+                  <div key={solution.number} style={{ borderLeft: '3px solid #F97316', paddingLeft: '12px' }}>
+                    <h4 style={{ fontSize: '14px', marginBottom: '6px' }}>
+                      {solution.number}. {solution.title}
+                    </h4>
+                    <ul className="check-list" style={{ gap: '5px' }}>
+                      {solution.items.map((item) => (
+                        <li key={item} style={{ fontSize: '13px' }}>
+                          <CheckCircle2 size={14} color="#F97316" style={{ flexShrink: 0 }} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <p style={{ color: 'var(--text-muted)', fontSize: '13px', marginTop: '12px' }}>
+                ECITB&apos;s official standards include controlled bolting techniques for mechanical joints.
+              </p>
+            </div>
             <Link to="/contact" className="btn btn-primary">
               Connect With Our Engineering Team <ArrowRight size={16} />
             </Link>
@@ -119,34 +129,6 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section-pad" style={{ background: 'var(--bg-subtle)' }}>
-        <div className="container">
-          <div className="section-header">
-            <span className="section-eyebrow">Our Four Core Solutions</span>
-            <h2 className="section-title">Integrated Solutions for Critical Industrial Operations</h2>
-          </div>
-          <div className="grid-4 core-solutions-grid">
-            {coreSolutions.map((solution) => (
-              <div key={solution.number} className="card core-solution-card">
-                <span className="core-solution-number">{solution.number}</span>
-                <h3>{solution.title}</h3>
-                <ul className="check-list">
-                  {solution.items.map((item) => (
-                    <li key={item}>
-                      <CheckCircle2 size={16} color="#F97316" style={{ flexShrink: 0 }} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <p className="core-solutions-note">
-            ECITB&apos;s official standards include controlled bolting techniques for mechanical joints.
-          </p>
         </div>
       </section>
 
