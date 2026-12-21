@@ -1,13 +1,13 @@
 export const companyInfo = {
   name: 'PT. Panah Jaya Sejahtera',
   shortName: 'PJS',
-  positioning: 'Integrated Pipeline Maintenance & Chemical Injection Solutions',
-  tagline: 'Protecting Pipeline Integrity, Delivering Reliable Engineering Solutions.',
+  positioning: 'Trusted Partner in Pipeline Integrity, Chemical Injection & Mechanical Joint Solutions',
+  tagline: 'Reliable Solutions. Stronger Operations.',
   heroTitle: 'PT. PANAH JAYA SEJAHTERA',
-  heroSubtitle: 'Pipeline Integrity Solutions & Chemical Injection Systems',
+  heroSubtitle: 'Reliable Solutions. Stronger Operations.',
   heroDescription:
     'Trusted Partner for Pipeline Repair Clamp Supply, Clamp Refurbishment, Installation Inspection, and Chemical Injection Pump Solutions.',
-  pillars: ['Supply', 'Service', 'Refurbishment', 'Inspection'],
+  pillars: ['Supply', 'Service', 'Refurbishment', 'Inspection', 'Rental', 'Training'],
   email: 'sales@panahjaya.co.id',
   website: 'www.panahjaya.co.id',
   phone: '+62 812-7608-699',

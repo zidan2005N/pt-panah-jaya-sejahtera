@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Wrench,
   ShieldCheck,
   SearchCheck,
@@ -35,12 +37,52 @@ import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 const serviceIcons = [Wrench, Settings2, SearchCheck, HardHat, Droplets];
 const industryIcons = [Flame, Factory, Building2, Zap, Waves, Settings2];
 
+const refurbishmentFacilityImages = [
+  { src: '/images/refurb-1.jpg', alt: 'PLIDCO Authorised Refurbishment Service Centre exterior' },
+  { src: '/images/refurb-2.jpg', alt: 'PLIDCO authorised refurbishment facility workshop' },
+  { src: '/images/refurb-3.jpg', alt: 'Refurbishment facility blasting and painting area' },
+  { src: '/images/refurb-4.jpg', alt: 'Facility painting area and safety signage' },
+  { src: '/images/refurb-5.jpg', alt: 'Refurbishment workshop storage and equipment' },
+  { src: '/images/refurb-6.jpg', alt: 'PLIDCO refurbishment workshop floor and work area' }
+];
+
+const coreSolutions = [
+  {
+    number: '01',
+    title: 'PLIDCO Pipeline Repair & Maintenance',
+    items: ['Pipeline repair clamps and sleeves', 'Emergency pipeline repair solutions', 'Authorized PLIDCO refurbishment services']
+  },
+  {
+    number: '02',
+    title: 'Texsteam Chemical Injection Pumps',
+    items: ['Chemical injection pumps', 'Replacement spare parts', 'Chemical dosing equipment']
+  },
+  {
+    number: '03',
+    title: 'Hydraulic Torque Wrench Rental',
+    items: ['Hydraulic torque wrench rental', 'Equipment for controlled bolting', 'Industrial maintenance support']
+  },
+  {
+    number: '04',
+    title: 'ECITB Mechanical Joint Integrity Technicians',
+    items: ['ECITB MJI Level 1 and Level 3 personnel, as specified', 'Controlled bolting support', 'Flange and mechanical joint integrity services']
+  }
+];
+
 export default function HomePage() {
   const [products, setProducts] = useState([]);
   const [projects, setProjects] = useState([]);
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [activeFacilityImage, setActiveFacilityImage] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveFacilityImage((current) => (current + 1) % refurbishmentFacilityImages.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     api
@@ -152,18 +194,42 @@ export default function HomePage() {
       {/* ABOUT US */}
       <section className="section-pad">
         <div className="container grid-2" style={{ alignItems: 'center', gap: '48px' }}>
-          <div style={{ position: 'relative' }}>
-            <img
-              src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=80"
-              alt="Industrial Pipeline Engineering Facility"
-              style={{
-                width: '100%',
-                borderRadius: '16px',
-                boxShadow: 'var(--shadow-lg)',
-                objectFit: 'cover',
-                maxHeight: '440px'
-              }}
-            />
+          <div className="facility-carousel" aria-label="Refurbishment facility photo gallery">
+            {refurbishmentFacilityImages.map((image, idx) => (
+              <img
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                className={idx === activeFacilityImage ? 'facility-slide active' : 'facility-slide'}
+              />
+            ))}
+            <button
+              type="button"
+              className="facility-carousel-arrow facility-carousel-prev"
+              onClick={() => setActiveFacilityImage((activeFacilityImage - 1 + refurbishmentFacilityImages.length) % refurbishmentFacilityImages.length)}
+              aria-label="Previous facility photo"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              className="facility-carousel-arrow facility-carousel-next"
+              onClick={() => setActiveFacilityImage((activeFacilityImage + 1) % refurbishmentFacilityImages.length)}
+              aria-label="Next facility photo"
+            >
+              <ChevronRight size={20} />
+            </button>
+            <div className="facility-carousel-dots">
+              {refurbishmentFacilityImages.map((image, idx) => (
+                <button
+                  key={image.src}
+                  type="button"
+                  className={idx === activeFacilityImage ? 'active' : ''}
+                  onClick={() => setActiveFacilityImage(idx)}
+                  aria-label={`View facility photo ${idx + 1}`}
+                />
+              ))}
+            </div>
             <div
               style={{
                 position: 'absolute',
@@ -177,21 +243,23 @@ export default function HomePage() {
               }}
             >
               <div style={{ fontWeight: 800, fontSize: '16px' }}>Asset Integrity Partner</div>
-              <div style={{ fontSize: '12px', color: '#cbd5e1' }}>Supply • Refurbishment • Inspection • Dosing</div>
+              <div style={{ fontSize: '12px', color: '#cbd5e1' }}>Supply • Service • Refurbishment • Inspection • Rental • Training</div>
             </div>
           </div>
 
           <div>
             <span className="section-eyebrow">About Us</span>
             <h2 className="section-title" style={{ textAlign: 'left' }}>
-              Delivering Reliability for Critical Industrial Assets
+              Your Trusted Partner in Pipeline Integrity, Chemical Injection &amp; Mechanical Joint Solutions
             </h2>
             <p style={{ color: 'var(--text-muted)', marginBottom: '16px' }}>
-              <strong>PT. Panah Jaya Sejahtera (PJS)</strong> is an Indonesian engineering and industrial services
-              company specializing in pipeline repair solutions, clamp refurbishment, installation inspection services,
-              and chemical injection pump systems.
+              <strong>PT Panah Jaya Sejahtera (PJS)</strong> is an Indonesian industrial equipment supplier and technical
+              service provider specializing in pipeline integrity, chemical injection systems, and mechanical joint maintenance.
             </p>
             <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>
+              We provide integrated products and technical services for onshore and offshore oil &amp; gas operations,
+              petrochemical facilities, and industrial applications.
+              {' '}<br /><br />
               We help our clients maintain asset integrity, reduce operational risks, minimize unplanned downtime, and
               optimize maintenance budgets across upstream, midstream, and downstream industrial facilities.
             </p>
@@ -214,6 +282,35 @@ export default function HomePage() {
               More About PJS <ArrowRight size={16} />
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* OUR FOUR CORE SOLUTIONS */}
+      <section className="section-pad" style={{ background: 'var(--bg-subtle)' }}>
+        <div className="container">
+          <div className="section-header">
+            <span className="section-eyebrow">Our Four Core Solutions</span>
+            <h2 className="section-title">Integrated Support for Critical Industrial Assets</h2>
+          </div>
+          <div className="grid-4 core-solutions-grid">
+            {coreSolutions.map((solution) => (
+              <div key={solution.number} className="card core-solution-card">
+                <span className="core-solution-number">{solution.number}</span>
+                <h3>{solution.title}</h3>
+                <ul className="check-list">
+                  {solution.items.map((item) => (
+                    <li key={item}>
+                      <CheckCircle2 size={16} color="#F97316" style={{ flexShrink: 0 }} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="core-solutions-note">
+            ECITB&apos;s official standards include controlled bolting techniques for mechanical joints.
+          </p>
         </div>
       </section>
 

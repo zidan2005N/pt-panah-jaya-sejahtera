@@ -21,7 +21,7 @@ export default function Navbar({ theme, toggleTheme }) {
           </div>
           <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
             <span style={{ color: '#F97316', fontWeight: 600 }}>
-              Supply • Service • Refurbishment • Inspection
+              Supply • Service • Refurbishment • Inspection • Rental • Training
             </span>
             <Link
               to="/admin"
