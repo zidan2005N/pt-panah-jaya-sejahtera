@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Mail, Phone, Globe, MapPin, Send, CheckCircle2, AlertCircle, MessageCircle } from 'lucide-react';
+import { Mail, Phone, Globe, Send, CheckCircle2, AlertCircle, MessageCircle } from 'lucide-react';
 import { api } from '../api/client';
 import { companyInfo } from '../data/siteContent';
 
@@ -89,13 +89,6 @@ export default function ContactPage() {
               </p>
 
               <div style={{ display: 'grid', gap: '16px' }}>
-                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                  <MapPin size={20} color="#F97316" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: '14px' }}>Operational Coverage</div>
-                    <div style={{ fontSize: '14px', color: 'var(--text-muted)' }}>{companyInfo.location}</div>
-                  </div>
-                </div>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                   <Mail size={20} color="#F97316" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <div>
