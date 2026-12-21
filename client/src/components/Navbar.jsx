@@ -3,9 +3,11 @@ import { Link, NavLink } from 'react-router-dom';
 import { ChevronDown, Menu, X, Sun, Moon, Mail, Phone, ShieldCheck } from 'lucide-react';
 import Logo from './Logo';
 import { companyInfo } from '../data/siteContent';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Navbar({ theme, toggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { language, setLanguage } = useLanguage();
 
   return (
     <header className="site-header">
@@ -47,17 +49,17 @@ export default function Navbar({ theme, toggleTheme }) {
         <ul className="nav-menu">
           <li className="nav-item">
             <NavLink to="/" end className="nav-link">
-              Home
+              {language === 'id' ? 'Beranda' : 'Home'}
             </NavLink>
           </li>
           <li className="nav-item">
             <NavLink to="/about" className="nav-link">
-              About Us
+              {language === 'id' ? 'Tentang Kami' : 'About Us'}
             </NavLink>
           </li>
           <li className="nav-item">
             <NavLink to="/products" className="nav-link">
-              Products <ChevronDown size={14} />
+              {language === 'id' ? 'Produk' : 'Products'} <ChevronDown size={14} />
             </NavLink>
             <div className="dropdown-panel">
               <Link to="/products?category=Repair+Clamps" className="dropdown-link">
@@ -76,7 +78,7 @@ export default function Navbar({ theme, toggleTheme }) {
           </li>
           <li className="nav-item">
             <NavLink to="/services" className="nav-link">
-              Services <ChevronDown size={14} />
+              {language === 'id' ? 'Layanan' : 'Services'} <ChevronDown size={14} />
             </NavLink>
             <div className="dropdown-panel">
               <Link to="/services#clamp-refurbishment" className="dropdown-link">
@@ -99,22 +101,62 @@ export default function Navbar({ theme, toggleTheme }) {
           </li>
           <li className="nav-item">
             <NavLink to="/projects" className="nav-link">
-              Projects
+              {language === 'id' ? 'Proyek' : 'Projects'}
             </NavLink>
           </li>
           <li className="nav-item">
             <NavLink to="/downloads" className="nav-link">
-              Downloads
+              {language === 'id' ? 'Unduhan' : 'Downloads'}
             </NavLink>
           </li>
           <li className="nav-item">
             <NavLink to="/contact" className="nav-link">
-              Contact Us
+              {language === 'id' ? 'Hubungi Kami' : 'Contact Us'}
             </NavLink>
           </li>
         </ul>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div
+            aria-label="Language selector"
+            style={{
+              display: 'inline-flex',
+              border: '1px solid rgba(255,255,255,0.16)',
+              borderRadius: '8px',
+              overflow: 'hidden'
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setLanguage('id')}
+              style={{
+                border: 'none',
+                padding: '8px',
+                background: language === 'id' ? '#F97316' : 'rgba(255,255,255,0.08)',
+                color: '#fff',
+                fontSize: '12px',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('en')}
+              style={{
+                border: 'none',
+                padding: '8px',
+                background: language === 'en' ? '#F97316' : 'rgba(255,255,255,0.08)',
+                color: '#fff',
+                fontSize: '12px',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
+            >
+              EN
+            </button>
+          </div>
           <button
             type="button"
             onClick={toggleTheme}
@@ -136,7 +178,7 @@ export default function Navbar({ theme, toggleTheme }) {
           </button>
 
           <Link to="/contact" className="btn btn-primary nav-cta-desktop" style={{ padding: '10px 18px', fontSize: '13px' }}>
-            Request Quotation
+            {language === 'id' ? 'Minta Penawaran' : 'Request Quotation'}
           </Link>
 
           <button

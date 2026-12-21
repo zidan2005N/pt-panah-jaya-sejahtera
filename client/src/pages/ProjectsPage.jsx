@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Calendar, CheckCircle2, ArrowRight } from 'lucide-react';
 import { api } from '../api/client';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const sectors = ['All', 'Oil & Gas', 'Petrochemical', 'LNG Facilities', 'Power Generation', 'Water & Industrial'];
 
 export default function ProjectsPage() {
+  const { language } = useLanguage();
   const [sector, setSector] = useState('All');
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -23,11 +25,14 @@ export default function ProjectsPage() {
     <>
       <section className="page-banner">
         <div className="container">
-          <span className="section-eyebrow">Portfolio &amp; Case Studies</span>
-          <h1>Projects &amp; Field Track Record</h1>
+          <span className="section-eyebrow">
+            {language === 'id' ? 'Portofolio & Studi Kasus' : 'Portfolio & Case Studies'}
+          </span>
+          <h1>{language === 'id' ? 'Proyek & Rekam Jejak Lapangan' : 'Projects & Field Track Record'}</h1>
           <p>
-            Selected pipeline repair clamp supply, workshop refurbishment, installation inspection, and chemical
-            injection pump projects delivered across Indonesia.
+            {language === 'id'
+              ? 'Proyek supply repair clamp, refurbishment workshop, inspeksi instalasi, dan pompa chemical injection yang telah diselesaikan di seluruh Indonesia.'
+              : 'Selected pipeline repair clamp supply, workshop refurbishment, installation inspection, and chemical injection pump projects delivered across Indonesia.'}
           </p>
         </div>
       </section>
@@ -56,11 +61,6 @@ export default function ProjectsPage() {
             <div className="grid-2">
               {projects.map((proj) => (
                 <div key={proj.id} className="card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                  <img
-                    src={proj.image_url}
-                    alt={proj.title}
-                    style={{ width: '100%', height: '220px', objectFit: 'cover' }}
-                  />
                   <div style={{ padding: '26px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
                       <span className="badge badge-orange">{proj.client_sector}</span>
@@ -96,7 +96,11 @@ export default function ProjectsPage() {
           )}
 
           <div className="card" style={{ marginTop: '48px', padding: '32px', textAlign: 'center', background: 'var(--bg-subtle)' }}>
-            <h3 style={{ fontSize: '22px', marginBottom: '8px' }}>Planning a Pipeline Maintenance or Refurbishment Campaign?</h3>
+            <h3 style={{ fontSize: '22px', marginBottom: '8px' }}>
+              {language === 'id'
+                ? 'Merencanakan Program Maintenance atau Refurbishment Pipa?'
+                : 'Planning a Pipeline Maintenance or Refurbishment Campaign?'}
+            </h3>
             <p style={{ color: 'var(--text-muted)', marginBottom: '20px' }}>
               Share your pipeline diameter, pressure class, or chemical injection duty with our team for a prompt proposal.
             </p>

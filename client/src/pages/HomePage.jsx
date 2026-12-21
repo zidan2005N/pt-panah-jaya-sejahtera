@@ -31,6 +31,7 @@ import {
 import ProductModal from '../components/ProductModal';
 import ProductCard from '../components/ProductCard';
 import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const serviceIcons = [Wrench, Settings2, SearchCheck, HardHat, Droplets];
 const industryIcons = [Flame, Factory, Building2, Zap, Waves, Settings2];
@@ -59,6 +60,7 @@ const coreSolutions = [
 ];
 
 export default function HomePage() {
+  const { language } = useLanguage();
   const [products, setProducts] = useState([]);
   const [projects, setProjects] = useState([]);
   const [activeCategory, setActiveCategory] = useState('All');
@@ -107,7 +109,9 @@ export default function HomePage() {
               ))}
             </div>
             <h1 className="hero-title">{companyInfo.heroTitle}</h1>
-            <h2 className="hero-subtitle">{companyInfo.heroSubtitle}</h2>
+            <h2 className="hero-subtitle">
+              {language === 'id' ? 'Solusi Andal. Operasi Lebih Kuat.' : companyInfo.heroSubtitle}
+            </h2>
             <p className="hero-desc">
               {companyInfo.heroDescription} Serving Oil &amp; Gas, Petrochemical, LNG, Power Plants, Water
               Treatment, and Industrial Facilities nationwide.
