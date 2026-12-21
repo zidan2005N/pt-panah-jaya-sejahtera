@@ -48,8 +48,8 @@ export default function ServicesPage() {
                   <div
                     style={{
                       height: '180px',
-                      padding: index === 0 ? '8px' : '0',
-                      background: index === 0 ? '#F8FAFC' : '#071B34',
+                      padding: '8px',
+                      background: '#071B34',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center'
