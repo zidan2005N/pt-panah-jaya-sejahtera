@@ -633,6 +633,9 @@ button, input, select, textarea {
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: var(--shadow-lg);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 /* Responsive */

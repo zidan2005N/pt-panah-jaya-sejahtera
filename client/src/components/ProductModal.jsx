@@ -15,26 +15,76 @@ export default function ProductModal({ product, onClose }) {
     setActiveIdx(0);
   }, [product?.id]);
 
+  useEffect(() => {
+    if (!product) return undefined;
+
+    const preventModalCopy = (event) => {
+      if (
+      event.key.toLowerCase() === 'printscreen' ||
+        (event.ctrlKey && ['c', 's', 'u', 'p'].includes(event.key.toLowerCase())) ||
+        (event.metaKey && ['c', 's', 'u', 'p'].includes(event.key.toLowerCase()))
+      ) {
+        event.preventDefault();
+      }
+    };
+
+    document.addEventListener('keydown', preventModalCopy);
+    return () => document.removeEventListener('keydown', preventModalCopy);
+  }, [product]);
+
   if (!product) return null;
 
   const currentImg = images[activeIdx] || product.image_url;
   const isLogoImage = Boolean(currentImg && (currentImg.includes('logo') || currentImg.includes('texsteam')));
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+    <div
+      className="modal-backdrop"
+      onClick={onClose}
+      onContextMenu={(e) => e.preventDefault()}
+      onCopy={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
+    >
+      <div className="modal-box" onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
         <div
           style={{
             position: 'relative',
             height: isLogoImage ? '230px' : '300px',
             background: isLogoImage
               ? '#0E2344'
-              : `linear-gradient(to top, rgba(7,27,52,0.9) 0%, rgba(7,27,52,0.18) 55%), url('${currentImg}') center/cover no-repeat`,
+              : '#071B34',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end'
           }}
         >
+          {!isLogoImage && (
+            <>
+              <img
+                src={currentImg}
+                alt={product.name}
+                draggable="false"
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  pointerEvents: 'none'
+                }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(to top, rgba(7,27,52,0.9) 0%, rgba(7,27,52,0.18) 55%)',
+                  pointerEvents: 'none'
+                }}
+              />
+            </>
+          )}
           {isLogoImage && (
             <div
               style={{
@@ -49,6 +99,9 @@ export default function ProductModal({ product, onClose }) {
               <img
                 src={currentImg}
                 alt={product.name}
+                draggable="false"
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
                 style={{ maxHeight: '95px', maxWidth: '100%', objectFit: 'contain' }}
               />
             </div>
@@ -114,6 +167,9 @@ export default function ProductModal({ product, onClose }) {
                     <img
                       src={src}
                       alt={`${product.name} ${idx + 1}`}
+                      draggable="false"
+                      onContextMenu={(e) => e.preventDefault()}
+                      onDragStart={(e) => e.preventDefault()}
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
                   </button>
