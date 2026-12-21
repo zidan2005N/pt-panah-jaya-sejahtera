@@ -177,8 +177,8 @@ export default function HomePage() {
         <div className="container grid-2" style={{ alignItems: 'center', gap: '48px' }}>
           <div className="facility-carousel" aria-label="PLIDCO Authorised Refurbishment Service Centre">
             <img
-              src="/images/refurb-1.jpg"
-              alt="PLIDCO Authorised Refurbishment Service Centre exterior"
+              src="/images/about-plidco-facility.jpg"
+              alt="PT Panah Jaya Sejahtera and PLIDCO Authorised Refurbishment Service Centre exterior"
               className="facility-slide active"
             />
             <div
