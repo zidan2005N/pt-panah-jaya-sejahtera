@@ -96,9 +96,7 @@ export const detailedServices = [
       'Surface Preparation',
       'Sandblasting & Coating',
       'Elastomer Replacement',
-      'Hardware Replacement',
-      'Functional Testing',
-      'Final Quality Inspection'
+      'Hardware Replacement'
     ],
     benefitsTitle: 'QA/QC Deliverables',
     benefits: [
