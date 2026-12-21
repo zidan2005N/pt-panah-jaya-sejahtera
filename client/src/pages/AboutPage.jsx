@@ -10,7 +10,7 @@ export default function AboutPage() {
       items: [
         'Pipeline repair clamps and sleeves',
         'Emergency pipeline repair solutions',
-        'Authorized PLIDCO refurbishment services'
+        'Authorized PLIDCO refurbishment services centre'
       ]
     },
     {
@@ -18,7 +18,7 @@ export default function AboutPage() {
       title: 'Texsteam Chemical Injection Pumps',
       items: [
         'Chemical injection pumps',
-        'Replacement spare parts',
+        'Supply spare parts',
         'Chemical dosing equipment'
       ]
     },
@@ -26,18 +26,16 @@ export default function AboutPage() {
       number: '03',
       title: 'Hydraulic Torque Wrench Rental',
       items: [
-        'Hydraulic torque wrench rental',
-        'Equipment for controlled bolting',
+        'Hydraulic torque wrench rental and certified technician approved ECITB',
+        'Flange and mechanical joint integrity services',
         'Industrial maintenance support'
       ]
     },
     {
       number: '04',
-      title: 'ECITB Mechanical Joint Integrity Technicians',
+      title: 'ECITB Mechanical Joint Integrity Training',
       items: [
-        'ECITB MJI Level 1 and Level 3 personnel, as specified',
-        'Controlled bolting support',
-        'Flange and mechanical joint integrity services'
+        'ECITB MJI Level 1 and Level 3,'
       ]
     }
   ];
