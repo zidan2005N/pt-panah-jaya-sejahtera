@@ -15,7 +15,8 @@ export const companyInfo = {
   plidcoResourcesUrl: 'https://plidco.com/resources/product-resources/',
   plidcoRefurbishmentUrl: 'https://plidco.com/services/refurbishing-services/',
   texsteamCatalogUrl: 'https://www.dresserutility.com/wp-content/uploads/NGS-IPG-0001.pdf',
-  location: 'Jakarta & Balikpapan Operational Support, Indonesia'
+  location:
+    'Gedung Bangun Tjipta Lt. 3B\nJalan Gatot Subroto No. 54\nJakarta Pusat 10260, Indonesia\nTel: 021-5708833 | Fax: 021-5708834'
 };
 
 export const heroHighlights = [

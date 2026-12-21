@@ -65,7 +65,7 @@ export default function Footer() {
             <ul style={{ listStyle: 'none', display: 'grid', gap: '10px', fontSize: '14px' }}>
               <li style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
                 <MapPin size={16} color="#F97316" style={{ flexShrink: 0, marginTop: '3px' }} />
-                <span>{companyInfo.location}</span>
+                <span style={{ whiteSpace: 'pre-line' }}>{companyInfo.location}</span>
               </li>
               <li style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <Mail size={16} color="#F97316" />
