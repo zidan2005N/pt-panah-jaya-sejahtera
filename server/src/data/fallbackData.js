@@ -96,67 +96,6 @@ export const fallbackProducts = [
     is_featured: true
   },
   {
-    id: 6,
-    slug: 'hydraulic-diaphragm-metering-pump',
-    name: 'Hydraulic Diaphragm High-Pressure Injection Pump',
-    category: 'Chemical Injection Pumps',
-    sub_category: 'Hydraulic Diaphragm',
-    short_description:
-      'API 675 compliant double-diaphragm hydraulic metering pump for high-pressure offshore platforms, methanol, and glycol injection.',
-    full_description:
-      'Built for demanding upstream oil & gas and petrochemical duties. Balanced hydraulic actuation ensures extended diaphragm service life under high discharge pressures, equipped with integrated internal relief valve and diaphragm rupture detection.',
-    pressure_rating: 'Up to 400 Bar (5,800 PSI)',
-    size_range: 'Flow: 0.5 L/h to 3,500 L/h',
-    temperature_range: '-20°C to +120°C',
-    standards: 'API 675, ATEX / IECEx Hazardous Area',
-    applications: [
-      'Offshore wellhead chemical injection',
-      'Methanol & MEG/TEG glycol injection',
-      'Demulsifier & oxygen scavenger dosing',
-      'High-pressure refinery process units'
-    ],
-    features: [
-      'PTFE double diaphragm with rupture alarm',
-      'Internal hydraulic pressure relief valve',
-      'ATEX/IECEx explosion-proof motor options',
-      'Available as complete skid package'
-    ],
-    image_url:
-      'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1000&q=80',
-    is_featured: true
-  },
-  {
-    id: 7,
-    slug: 'plunger-piston-chemical-injection-pump',
-    name: 'Plunger / Piston High-Flow Metering Pump',
-    category: 'Chemical Injection Pumps',
-    sub_category: 'Plunger / Piston',
-    short_description:
-      'Heavy-duty plunger metering pump engineered for ultra-high pressure and high-flow chemical transfer in oilfield and plant operations.',
-    full_description:
-      'Robust positive-displacement plunger pump delivering exceptional volumetric efficiency at extreme discharge pressures. Ideal for continuous-duty chemical transfer, boiler feed dosing, and multi-point injection headers.',
-    pressure_rating: 'Up to 700 Bar (10,000+ PSI)',
-    size_range: 'Flow: 1 L/h to 10,000+ L/h',
-    temperature_range: '-20°C to +150°C',
-    standards: 'API 675, ASME, NACE MR0175',
-    applications: [
-      'High-flow chemical transfer',
-      'Ultra-high pressure wellhead dosing',
-      'Boiler feed & steam condensate treatment',
-      'Multi-head skid injection packages'
-    ],
-    features: [
-      'Hardened ceramic or SS316L plungers',
-      'Precision micrometer stroke adjustment',
-      'Duplex & triplex multiplex configurations',
-      'Complete instrumentation & pulsation dampeners'
-    ],
-    image_url:
-      'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1000&q=80',
-    datasheet_url: null,
-    is_featured: true
-  },
-  {
     id: 8,
     slug: 'texsteam-chemical-injection-pump',
     name: 'Texsteam Chemical Injection Pump',

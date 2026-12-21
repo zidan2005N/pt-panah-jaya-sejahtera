@@ -188,7 +188,7 @@ export async function ensureTablesAndSeed() {
     } else {
       // Sync revisions for existing MySQL databases (Railway / local)
       await conn.query(
-        "DELETE FROM products WHERE slug IN ('high-pressure-split-repair-sleeve', 'flange-valve-encapsulation-system')"
+        "DELETE FROM products WHERE slug IN ('high-pressure-split-repair-sleeve', 'flange-valve-encapsulation-system', 'hydraulic-diaphragm-metering-pump', 'plunger-piston-chemical-injection-pump')"
       );
       const clamp = fallbackProducts.find((p) => p.slug === 'emergency-pipeline-repair-clamp');
       if (clamp) {
