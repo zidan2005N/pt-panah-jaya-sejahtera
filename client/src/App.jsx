@@ -21,6 +21,39 @@ export default function App() {
     localStorage.setItem('pjs-theme', theme);
   }, [theme]);
 
+  useEffect(() => {
+    const protectImages = () => {
+      document.querySelectorAll('img').forEach((image) => {
+        image.setAttribute('draggable', 'false');
+      });
+    };
+
+    const preventImageContextMenu = (event) => {
+      if (event.target instanceof HTMLImageElement) {
+        event.preventDefault();
+      }
+    };
+
+    const preventImageDrag = (event) => {
+      if (event.target instanceof HTMLImageElement) {
+        event.preventDefault();
+      }
+    };
+
+    protectImages();
+    document.addEventListener('contextmenu', preventImageContextMenu);
+    document.addEventListener('dragstart', preventImageDrag);
+
+    const observer = new MutationObserver(protectImages);
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      document.removeEventListener('contextmenu', preventImageContextMenu);
+      document.removeEventListener('dragstart', preventImageDrag);
+      observer.disconnect();
+    };
+  }, []);
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
