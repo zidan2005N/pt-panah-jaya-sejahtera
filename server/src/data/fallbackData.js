@@ -183,9 +183,8 @@ export const fallbackProducts = [
       'Full traceability & joint completion records',
       'Available for onshore & offshore mobilization'
     ],
-    image_url:
-      'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80',
-    gallery: null,
+    image_url: '/images/ecitb-mechanical-joint-integrity.jpg',
+    gallery: ['/images/ecitb-mechanical-joint-integrity.jpg'],
     datasheet_url: null,
     is_featured: true
   }

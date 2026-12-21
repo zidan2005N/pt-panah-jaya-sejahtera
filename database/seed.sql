@@ -114,8 +114,8 @@ INSERT INTO products (
   NULL,
   '["ECITB MJI Level 1 controlled bolting execution", "ECITB MJI Level 3 inspection & supervision", "Clamp fit-up & bolt torque verification", "Joint integrity QA/QC & handover documentation"]',
   '["ECITB approved MJI Level 1 & Level 3 personnel", "Torque & tensioning procedure compliance", "Full traceability & joint completion records", "Available for onshore & offshore mobilization"]',
-  'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80',
-  NULL,
+  '/images/ecitb-mechanical-joint-integrity.jpg',
+  '["/images/ecitb-mechanical-joint-integrity.jpg"]',
   NULL,
   TRUE
 );
