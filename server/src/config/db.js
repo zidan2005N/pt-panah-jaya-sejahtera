@@ -216,8 +216,8 @@ export async function ensureTablesAndSeed() {
       const mechPump = fallbackProducts.find((p) => p.slug === 'mechanical-diaphragm-injection-pump');
       if (mechPump) {
         await conn.query(
-          'UPDATE products SET image_url = ?, gallery = ? WHERE slug = ?',
-          [mechPump.image_url, JSON.stringify(mechPump.gallery), mechPump.slug]
+          'UPDATE products SET name = ?, image_url = ?, gallery = ? WHERE slug = ?',
+          [mechPump.name, mechPump.image_url, JSON.stringify(mechPump.gallery), mechPump.slug]
         );
       }
       for (const slug of [

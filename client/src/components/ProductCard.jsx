@@ -99,7 +99,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
             inset: 0,
             width: '100%',
             height: '100%',
-            objectFit: 'cover',
+            objectFit: hasGallery ? 'cover' : 'contain',
             opacity: idx === imgIdx ? 1 : 0,
             transition: 'opacity 0.55s ease',
             pointerEvents: 'none'

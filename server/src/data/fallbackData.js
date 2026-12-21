@@ -28,15 +28,8 @@ export const fallbackProducts = [
       'High-tensile B7/L7 stud bolts with PTFE coating',
       'Hydrostatically tested & full MTR documentation'
     ],
-    image_url: '/images/clamp-1.jpg',
-    gallery: [
-      '/images/clamp-1.jpg',
-      '/images/clamp-2.jpg',
-      '/images/clamp-3.jpg',
-      '/images/clamp-4.jpg',
-      '/images/clamp-5.jpg',
-      '/images/clamp-6.jpg'
-    ],
+    image_url: '/images/emergency-pipeline-clamp.jpg',
+    gallery: ['/images/emergency-pipeline-clamp.jpg'],
     datasheet_url: null,
     is_featured: true
   },
@@ -66,22 +59,15 @@ export const fallbackProducts = [
       'Traceable heat numbers & MTC',
       'Fast emergency fabrication turnaround'
     ],
-    image_url: '/images/refurb-1.jpg',
-    gallery: [
-      '/images/refurb-1.jpg',
-      '/images/refurb-2.jpg',
-      '/images/refurb-3.jpg',
-      '/images/refurb-4.jpg',
-      '/images/refurb-5.jpg',
-      '/images/refurb-6.jpg'
-    ],
+    image_url: '/images/authorised-refurbishment-centre.jpg',
+    gallery: ['/images/authorised-refurbishment-centre.jpg'],
     datasheet_url: null,
     is_featured: true
   },
   {
     id: 5,
     slug: 'mechanical-diaphragm-injection-pump',
-    name: 'Mechanical Diaphragm Chemical Injection Pump',
+    name: 'Mechanical Chemical Injection Pump',
     category: 'Chemical Injection Pumps',
     sub_category: 'Mechanical Diaphragm',
     short_description:
@@ -104,13 +90,8 @@ export const fallbackProducts = [
       'Manual or 4-20mA automatic stroke control',
       'Low maintenance & spare-part availability'
     ],
-    image_url: '/images/pump-1.jpg',
-    gallery: [
-      '/images/pump-1.jpg',
-      '/images/pump-2.jpg',
-      '/images/pump-3.jpg',
-      '/images/pump-4.jpg'
-    ],
+    image_url: '/images/mechanical-chemical-injection-pump.jpg',
+    gallery: ['/images/mechanical-chemical-injection-pump.jpg'],
     datasheet_url: null,
     is_featured: true
   },
