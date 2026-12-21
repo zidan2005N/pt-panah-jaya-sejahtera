@@ -91,13 +91,13 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
       style={{
         position: 'relative',
         height: showDetails ? '220px' : '205px',
-        padding: isFullPhoto ? '8px' : '14px',
+        padding: isFullPhoto ? '14px' : '14px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         cursor: 'pointer',
         overflow: 'hidden',
-        backgroundColor: isFullPhoto ? '#F8FAFC' : '#071B34'
+        backgroundColor: isFullPhoto ? '#071B34' : '#071B34'
       }}
     >
       {images.map((src, idx) => (

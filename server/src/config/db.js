@@ -203,6 +203,24 @@ export async function ensureTablesAndSeed() {
           ]
         );
       }
+      const splitSleeveProject = fallbackProjects.find((project) => project.id === 2);
+      if (splitSleeveProject) {
+        await conn.query(
+          `UPDATE projects
+           SET title = ?, client_sector = ?, service_type = ?, location = ?, year = ?, summary = ?, deliverables = ?
+           WHERE title LIKE '%Emergency Split Sleeve Supply%'
+              OR title = 'Emergency Split Sleeve Supply'`,
+          [
+            splitSleeveProject.title,
+            splitSleeveProject.client_sector,
+            splitSleeveProject.service_type,
+            splitSleeveProject.location,
+            splitSleeveProject.year,
+            splitSleeveProject.summary,
+            JSON.stringify(splitSleeveProject.deliverables)
+          ]
+        );
+      }
       await conn.query(
         "DELETE FROM products WHERE slug IN ('high-pressure-split-repair-sleeve', 'flange-valve-encapsulation-system', 'hydraulic-diaphragm-metering-pump', 'plunger-piston-chemical-injection-pump', 'mechanical-diaphragm-injection-pump')"
       );

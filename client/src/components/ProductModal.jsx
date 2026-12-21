@@ -80,7 +80,7 @@ export default function ProductModal({ product, onClose }) {
                   width: '100%',
                   height: '100%',
                   objectFit: isFullPhoto ? 'contain' : 'cover',
-                  background: isFullPhoto ? '#F8FAFC' : '#071B34',
+                  background: isFullPhoto ? '#071B34' : '#071B34',
                   pointerEvents: 'none'
                 }}
               />

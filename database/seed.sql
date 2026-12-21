@@ -117,13 +117,13 @@ INSERT INTO projects (
   TRUE
 ),
 (
-  'Emergency Split Sleeve Supply & Installation Supervision',
-  'Petrochemical',
-  'Installation Supervision',
-  'Cilegon, Banten',
-  '2025',
-  'Rapid supply and on-site installation supervision of custom 16-inch split repair sleeve on a live process hydrocarbon header, eliminating unplanned plant turnaround.',
-  '["24/7 Emergency Supply Dispatch", "Pre-Installation Surface & Fit-Up Verification", "Controlled Bolt Torque Sequencing", "Final QA/QC Acceptance Package"]',
+  'Emergency Split Sleeve Supply',
+  'Oil & Gas',
+  'Clamp Supply',
+  'Pekanbaru, Jambi, Batam',
+  '2024',
+  'Supply PLIDCO Clamp size 28" to operator natural gas transportation for the domestic market in Indonesia.',
+  '["24/7 Emergency Supply Dispatch", "Final QA/QC Acceptance Package"]',
   'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=1000&q=80',
   TRUE
 ),

@@ -179,17 +179,15 @@ export const fallbackProjects = [
   },
   {
     id: 2,
-    title: 'Emergency Split Sleeve Supply & Installation Supervision',
-    client_sector: 'Petrochemical',
-    service_type: 'Installation Supervision',
-    location: 'Cilegon, Banten',
-    year: '2025',
+    title: 'Emergency Split Sleeve Supply',
+    client_sector: 'Oil & Gas',
+    service_type: 'Clamp Supply',
+    location: 'Pekanbaru, Jambi, Batam',
+    year: '2024',
     summary:
-      'Rapid supply and on-site installation supervision of custom 16-inch split repair sleeve on a live process hydrocarbon header, eliminating unplanned plant turnaround.',
+      'Supply PLIDCO Clamp size 28" to operator natural gas transportation for the domestic market in Indonesia.',
     deliverables: [
       '24/7 Emergency Supply Dispatch',
-      'Pre-Installation Surface & Fit-Up Verification',
-      'Controlled Bolt Torque Sequencing',
       'Final QA/QC Acceptance Package'
     ],
     image_url:
