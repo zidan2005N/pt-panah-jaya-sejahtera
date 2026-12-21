@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   Wrench,
   ShieldCheck,
   SearchCheck,
@@ -37,15 +35,6 @@ import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 const serviceIcons = [Wrench, Settings2, SearchCheck, HardHat, Droplets];
 const industryIcons = [Flame, Factory, Building2, Zap, Waves, Settings2];
 
-const refurbishmentFacilityImages = [
-  { src: '/images/refurb-1.jpg', alt: 'PLIDCO Authorised Refurbishment Service Centre exterior' },
-  { src: '/images/refurb-2.jpg', alt: 'PLIDCO authorised refurbishment facility workshop' },
-  { src: '/images/refurb-3.jpg', alt: 'Refurbishment facility blasting and painting area' },
-  { src: '/images/refurb-4.jpg', alt: 'Facility painting area and safety signage' },
-  { src: '/images/refurb-5.jpg', alt: 'Refurbishment workshop storage and equipment' },
-  { src: '/images/refurb-6.jpg', alt: 'PLIDCO refurbishment workshop floor and work area' }
-];
-
 const coreSolutions = [
   {
     number: '01',
@@ -75,14 +64,6 @@ export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [activeFacilityImage, setActiveFacilityImage] = useState(0);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveFacilityImage((current) => (current + 1) % refurbishmentFacilityImages.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     api
@@ -194,42 +175,12 @@ export default function HomePage() {
       {/* ABOUT US */}
       <section className="section-pad">
         <div className="container grid-2" style={{ alignItems: 'center', gap: '48px' }}>
-          <div className="facility-carousel" aria-label="Refurbishment facility photo gallery">
-            {refurbishmentFacilityImages.map((image, idx) => (
-              <img
-                key={image.src}
-                src={image.src}
-                alt={image.alt}
-                className={idx === activeFacilityImage ? 'facility-slide active' : 'facility-slide'}
-              />
-            ))}
-            <button
-              type="button"
-              className="facility-carousel-arrow facility-carousel-prev"
-              onClick={() => setActiveFacilityImage((activeFacilityImage - 1 + refurbishmentFacilityImages.length) % refurbishmentFacilityImages.length)}
-              aria-label="Previous facility photo"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              type="button"
-              className="facility-carousel-arrow facility-carousel-next"
-              onClick={() => setActiveFacilityImage((activeFacilityImage + 1) % refurbishmentFacilityImages.length)}
-              aria-label="Next facility photo"
-            >
-              <ChevronRight size={20} />
-            </button>
-            <div className="facility-carousel-dots">
-              {refurbishmentFacilityImages.map((image, idx) => (
-                <button
-                  key={image.src}
-                  type="button"
-                  className={idx === activeFacilityImage ? 'active' : ''}
-                  onClick={() => setActiveFacilityImage(idx)}
-                  aria-label={`View facility photo ${idx + 1}`}
-                />
-              ))}
-            </div>
+          <div className="facility-carousel" aria-label="PLIDCO Authorised Refurbishment Service Centre">
+            <img
+              src="/images/refurb-1.jpg"
+              alt="PLIDCO Authorised Refurbishment Service Centre exterior"
+              className="facility-slide active"
+            />
             <div
               style={{
                 position: 'absolute',
