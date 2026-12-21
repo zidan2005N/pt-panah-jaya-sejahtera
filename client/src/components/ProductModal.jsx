@@ -36,6 +36,11 @@ export default function ProductModal({ product, onClose }) {
 
   const currentImg = images[activeIdx] || product.image_url;
   const isLogoImage = Boolean(currentImg && (currentImg.includes('logo') || currentImg.includes('texsteam')));
+  const isFullPhoto = Boolean(
+    currentImg &&
+    (currentImg.includes('authorised-refurbishment-centre') ||
+      currentImg.includes('about-plidco-facility'))
+  );
 
   return (
     <div
@@ -71,7 +76,8 @@ export default function ProductModal({ product, onClose }) {
                   inset: 0,
                   width: '100%',
                   height: '100%',
-                  objectFit: 'cover',
+                  objectFit: isFullPhoto ? 'contain' : 'cover',
+                  background: isFullPhoto ? '#F8FAFC' : '#071B34',
                   pointerEvents: 'none'
                 }}
               />

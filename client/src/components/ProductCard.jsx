@@ -13,6 +13,11 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
   const [isHovered, setIsHovered] = useState(false);
   const currentImg = images[imgIdx] || product.image_url;
   const isLogoImage = Boolean(currentImg && (currentImg.includes('logo') || currentImg.includes('texsteam')));
+  const isFullPhoto = Boolean(
+    currentImg &&
+    (currentImg.includes('authorised-refurbishment-centre') ||
+      currentImg.includes('about-plidco-facility'))
+  );
   const hasGallery = images.length > 1;
 
   useEffect(() => {
@@ -83,13 +88,13 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
       style={{
         position: 'relative',
         height: showDetails ? '220px' : '205px',
-        padding: '14px',
+        padding: isFullPhoto ? '8px' : '14px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         cursor: 'pointer',
         overflow: 'hidden',
-        backgroundColor: '#071B34'
+        backgroundColor: isFullPhoto ? '#F8FAFC' : '#071B34'
       }}
     >
       {images.map((src, idx) => (
@@ -105,7 +110,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
             inset: 0,
             width: '100%',
             height: '100%',
-            objectFit: hasGallery ? 'cover' : 'contain',
+            objectFit: isFullPhoto || !hasGallery ? 'contain' : 'cover',
             opacity: idx === imgIdx ? 1 : 0,
             transition: 'opacity 0.55s ease',
             pointerEvents: 'none'

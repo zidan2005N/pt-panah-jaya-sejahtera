@@ -65,37 +65,6 @@ export const fallbackProducts = [
     is_featured: true
   },
   {
-    id: 5,
-    slug: 'mechanical-diaphragm-injection-pump',
-    name: 'Mechanical Chemical Injection Pump',
-    category: 'Chemical Injection Pumps',
-    sub_category: 'Mechanical Diaphragm',
-    short_description:
-      'Compact, leak-free metering pump ideal for corrosion inhibitor, scale inhibitor, and biocide injection in water & process systems.',
-    full_description:
-      'Precision reciprocating metering pump featuring a mechanically actuated PTFE diaphragm. Delivers reliable, repeatable dosing accuracy with zero gland leakage for corrosive and hazardous chemicals.',
-    pressure_rating: 'Up to 20 Bar (290 PSI)',
-    size_range: 'Flow: 2 L/h to 1,200 L/h',
-    temperature_range: '-10°C to +80°C',
-    standards: 'API 675 (Selected Models), CE, ISO 9001',
-    applications: [
-      'Corrosion inhibitor injection',
-      'Scale inhibitor injection',
-      'Biocide & water treatment dosing',
-      'Cooling tower & utility skids'
-    ],
-    features: [
-      '±1% steady-state metering accuracy',
-      'SS316L, PVC, PVDF, or Alloy liquid ends',
-      'Manual or 4-20mA automatic stroke control',
-      'Low maintenance & spare-part availability'
-    ],
-    image_url: '/images/mechanical-chemical-injection-pump.jpg',
-    gallery: ['/images/mechanical-chemical-injection-pump.jpg'],
-    datasheet_url: null,
-    is_featured: true
-  },
-  {
     id: 8,
     slug: 'texsteam-chemical-injection-pump',
     name: 'Texsteam Chemical Injection Pump',

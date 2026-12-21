@@ -188,7 +188,7 @@ export async function ensureTablesAndSeed() {
     } else {
       // Sync revisions for existing MySQL databases (Railway / local)
       await conn.query(
-        "DELETE FROM products WHERE slug IN ('high-pressure-split-repair-sleeve', 'flange-valve-encapsulation-system', 'hydraulic-diaphragm-metering-pump', 'plunger-piston-chemical-injection-pump')"
+        "DELETE FROM products WHERE slug IN ('high-pressure-split-repair-sleeve', 'flange-valve-encapsulation-system', 'hydraulic-diaphragm-metering-pump', 'plunger-piston-chemical-injection-pump', 'mechanical-diaphragm-injection-pump')"
       );
       const clamp = fallbackProducts.find((p) => p.slug === 'emergency-pipeline-repair-clamp');
       if (clamp) {
@@ -211,13 +211,6 @@ export async function ensureTablesAndSeed() {
             JSON.stringify(accessories.gallery),
             accessories.slug
           ]
-        );
-      }
-      const mechPump = fallbackProducts.find((p) => p.slug === 'mechanical-diaphragm-injection-pump');
-      if (mechPump) {
-        await conn.query(
-          'UPDATE products SET name = ?, image_url = ?, gallery = ? WHERE slug = ?',
-          [mechPump.name, mechPump.image_url, JSON.stringify(mechPump.gallery), mechPump.slug]
         );
       }
       for (const slug of [
