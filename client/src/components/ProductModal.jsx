@@ -39,6 +39,7 @@ export default function ProductModal({ product, onClose }) {
   const isFullPhoto = Boolean(
     currentImg &&
     (currentImg.includes('authorised-refurbishment-centre') ||
+      currentImg.includes('plidco-authorised-refurbishment-exterior-v2') ||
       currentImg.includes('about-plidco-facility'))
   );
 
