@@ -17,6 +17,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
     currentImg &&
     (currentImg.includes('authorised-refurbishment-centre') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v2') ||
+      currentImg.includes('plidco-authorised-refurbishment-exterior-v3') ||
       currentImg.includes('about-plidco-facility'))
   );
   const hasGallery = images.length > 1;

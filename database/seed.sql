@@ -42,8 +42,8 @@ INSERT INTO products (
   NULL,
   '["Clamp refurbishment spare parts", "Elastomer seal kit replacement", "Subsea & sour service bolting", "Pipe support & reinforcement saddles"]',
   '["Viton or other elastomer molded seals", "Xylan / PTFE coated fasteners", "Traceable heat numbers & MTC", "Fast emergency fabrication turnaround"]',
-  '/images/plidco-authorised-refurbishment-exterior-v2.jpg',
-  '["/images/plidco-authorised-refurbishment-exterior-v2.jpg"]',
+  '/images/plidco-authorised-refurbishment-exterior-v3.jpg',
+  '["/images/plidco-authorised-refurbishment-exterior-v3.jpg"]',
   NULL,
   TRUE
 ),
