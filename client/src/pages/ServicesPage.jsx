@@ -5,6 +5,18 @@ import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 
 const icons = [Wrench, ShieldCheck, SearchCheck, HardHat, Droplets];
 
+const refurbishmentFacilityImages = [
+  {
+    src: '/images/plidco-authorised-refurbishment-exterior-v3.jpg',
+    title: 'PLIDCO Authorised Refurbishment Service Centre Exterior'
+  },
+  { src: '/images/refurb-2.jpg', title: 'Main Refurbishment Workshop Bay' },
+  { src: '/images/refurb-3.jpg', title: 'Dedicated Sandblasting Area' },
+  { src: '/images/refurb-4.jpg', title: 'Dedicated Coating & Painting Area' },
+  { src: '/images/refurb-5.jpg', title: 'Controlled Parts & Seal Storage' },
+  { src: '/images/refurb-6.jpg', title: 'Forklift & Material Handling Bay' }
+];
+
 export default function ServicesPage() {
   return (
     <>
@@ -22,6 +34,46 @@ export default function ServicesPage() {
       <section className="section-pad">
         <div className="container" style={{ display: 'grid', gap: '32px' }}>
           <PlidcoPartnerBanner />
+          <div className="card" style={{ padding: '28px', borderTop: '4px solid #F97316' }}>
+            <div className="section-header" style={{ marginBottom: '24px' }}>
+              <span className="section-eyebrow">Refurbishment Facility</span>
+              <h2 className="section-title">PLIDCO® Authorised Refurbishment Service Centre</h2>
+            </div>
+            <div className="grid-3" style={{ gap: '16px' }}>
+              {refurbishmentFacilityImages.map((image, index) => (
+                <div key={image.src} className="card" style={{ overflow: 'hidden', borderRadius: '10px' }}>
+                  <div
+                    style={{
+                      height: '180px',
+                      padding: index === 0 ? '8px' : '0',
+                      background: index === 0 ? '#F8FAFC' : '#071B34',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}
+                  >
+                    <img
+                      src={image.src}
+                      alt={image.title}
+                      draggable="false"
+                      onContextMenu={(e) => e.preventDefault()}
+                      onDragStart={(e) => e.preventDefault()}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'contain',
+                        objectPosition: 'center',
+                        display: 'block'
+                      }}
+                    />
+                  </div>
+                  <div style={{ padding: '12px 14px', fontSize: '13px', fontWeight: 700, color: '#1e293b' }}>
+                    {image.title}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
           {detailedServices.map((srv, idx) => {
             const Icon = icons[idx] || Wrench;
             return (
@@ -85,43 +137,6 @@ export default function ServicesPage() {
                     </ul>
                   </div>
                 </div>
-
-                {srv.id === 'clamp-refurbishment' && (
-                  <div style={{ marginTop: '26px' }}>
-                    <h3 style={{ fontSize: '16px', marginBottom: '12px', color: '#F97316' }}>
-                      Refurbishment Facility — PLIDCO® Authorised Refurbishment Service Centre
-                    </h3>
-                    <div className="grid-3" style={{ gap: '14px' }}>
-                      {[
-                        ['/images/refurb-1.jpg', 'PLIDCO Authorised Refurbishment Service Centre Exterior'],
-                        ['/images/refurb-2.jpg', 'Main Refurbishment Workshop Bay'],
-                        ['/images/refurb-3.jpg', 'Dedicated Sandblasting Area'],
-                        ['/images/refurb-4.jpg', 'Dedicated Coating & Painting Area'],
-                        ['/images/refurb-5.jpg', 'Controlled Parts & Seal Storage'],
-                        ['/images/refurb-6.jpg', 'Forklift & Material Handling Bay']
-                      ].map(([src, label]) => (
-                        <div
-                          key={src}
-                          style={{
-                            borderRadius: '10px',
-                            overflow: 'hidden',
-                            border: '1px solid var(--border-color)',
-                            background: 'var(--bg-subtle)'
-                          }}
-                        >
-                          <img
-                            src={src}
-                            alt={label}
-                            style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
-                          />
-                          <div style={{ padding: '8px 12px', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
-                            {label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
             );
           })}
