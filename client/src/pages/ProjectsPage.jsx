@@ -5,7 +5,7 @@ import { api } from '../api/client';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
 
-const sectors = ['All', 'Oil & Gas', 'Petrochemical', 'LNG Facilities', 'Power Generation', 'Water & Industrial'];
+const sectors = ['All', 'Oil & Gas', 'Petrochemical', 'LNG Facilities', 'Power Generation', 'Shipyard', 'Water & Industrial'];
 
 export default function ProjectsPage() {
   const { language } = useLanguage();

@@ -155,7 +155,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
           <img
             src="/images/plidco-authorised-refurbishment.png"
             alt="PLIDCO® Authorised Refurbishment Service Centre"
-            style={{ height: '34px', width: 'auto', maxWidth: '100%', display: 'block' }}
+            style={{ height: '26px', width: 'auto', maxWidth: '100%', display: 'block', objectFit: 'contain' }}
           />
           <ExternalLink size={14} color="#64748b" />
         </a>

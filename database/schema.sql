@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS projects (
   client_sector VARCHAR(120) NOT NULL,
   service_type VARCHAR(120) NOT NULL,
   location VARCHAR(150) NOT NULL,
-  year VARCHAR(10) NOT NULL,
+  year VARCHAR(30) NOT NULL,
   summary TEXT NOT NULL,
   deliverables JSON DEFAULT NULL,
   image_url VARCHAR(500) DEFAULT NULL,

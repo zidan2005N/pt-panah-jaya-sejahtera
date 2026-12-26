@@ -162,16 +162,17 @@ export const fallbackProducts = [
 export const fallbackProjects = [
   {
     id: 1,
-    title: 'Onshore Repair Clamp 32" Refurbishment at PJS Workshop 2021',
+    title: 'PLIDCO S+S Clamp Refurbishment - MEDCO',
     client_sector: 'Oil & Gas',
     service_type: 'Clamp Refurbishment',
-    location: 'Jakarta',
-    year: '2021',
+    location: 'PJS Workshop Jakarta',
+    year: '2023',
     summary:
-      'Full workshop refurbishment of 1 unit of PLIDCO S+S 32" x 14" MAOP 1000 PSIG emergency repair clamps including sandblasting, coating, elastomer seal replacement, new bolting.',
+      'Full workshop refurbishment of PLIDCO S+S 8" MAOP 1000 PSIG and PLIDCO S+S 12" MAOP 1000 PSIG, existing MEDCO PENINGGALAN SITE emergency repair clamps including sandblasting, painting, elastomer seal replacement, and new bolting.',
     deliverables: [
-      'Sandblasting & Painting',
-      'Material Traceability Dossier'
+      'Sandblasting and Painting',
+      'Elastomer Seal Replacement',
+      'New Bolting'
     ],
     image_url:
       'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1000&q=80',
@@ -179,16 +180,17 @@ export const fallbackProjects = [
   },
   {
     id: 2,
-    title: 'Emergency Split Sleeve Supply',
+    title: 'PLIDCO S+S Clamp Refurbishment - PERTAGAS',
     client_sector: 'Oil & Gas',
-    service_type: 'Clamp Supply',
-    location: 'Pekanbaru, Jambi, Batam',
+    service_type: 'Clamp Refurbishment',
+    location: 'PJS Workshop Jakarta',
     year: '2024',
     summary:
-      'Supply PLIDCO Clamp size 28" to operator natural gas transportation for the domestic market in Indonesia.',
+      'Full workshop refurbishment of PLIDCO S+S 6", 10", 14", 18", 12", 22", 24", and 20" MAOP 1000 PSIG, existing PERTAGAS emergency repair clamps including sandblasting, painting, elastomer seal replacement, and new bolting.',
     deliverables: [
-      '24/7 Emergency Supply Dispatch',
-      'Final QA/QC Acceptance Package'
+      'Sandblasting and Painting',
+      'Elastomer Seal Replacement',
+      'New Bolting'
     ],
     image_url:
       'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=1000&q=80',
@@ -196,18 +198,17 @@ export const fallbackProjects = [
   },
   {
     id: 3,
-    title: 'High-Pressure Chemical Injection Pump Package for LNG Train',
-    client_sector: 'LNG Facilities',
-    service_type: 'Chemical Injection Pumps',
-    location: 'Bontang & Tangguh Region',
-    year: '2024',
+    title: 'PLIDCO S+S Clamp Refurbishment - TGI',
+    client_sector: 'Oil & Gas',
+    service_type: 'Clamp Refurbishment',
+    location: 'PJS Workshop Jakarta',
+    year: '2025',
     summary:
-      'Supply and commissioning support of API 675 hydraulic diaphragm metering pumps for corrosion inhibitor and glycol injection duty on critical LNG gas conditioning lines.',
+      'Full workshop refurbishment of PLIDCO S+S 28" MAOP 1500 PSIG, existing TGI emergency repair clamps including sandblasting, painting, elastomer seal replacement, and new bolting.',
     deliverables: [
-      'API 675 Hydraulic Diaphragm Pumps (Ex d IIB T4)',
-      'Calibration & Performance Acceptance Testing',
-      'Spare Parts Kit & Operation Manual',
-      'Field Commissioning Support'
+      'Sandblasting and Painting',
+      'Elastomer Seal Replacement',
+      'New Bolting'
     ],
     image_url:
       'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1000&q=80',
@@ -215,18 +216,17 @@ export const fallbackProjects = [
   },
   {
     id: 4,
-    title: 'Independent Clamp Installation Inspection Campaign',
+    title: 'PLIDCO Split Sleeve Supply - PHE Jambi Merang',
     client_sector: 'Oil & Gas',
-    service_type: 'Installation Inspection',
-    location: 'Riau Onshore Pipeline',
-    year: '2024',
+    service_type: 'Clamp Supply',
+    location: 'Sungai Kenawang, Jambi',
+    year: '2023',
     summary:
-      'Third-party installation quality assurance and bolt torque verification across 18 pipeline repair clamp installations to ensure zero-leak compliance.',
+      'Supply PLIDCO Clamp Split Sleeve 6", 8", 12", and 16", MAOP 1500 Psi for emergency stock pipe clamp maintenance - PHE Jambi Merang.',
     deliverables: [
-      'Pre-Installation Coating & Ovality Check',
-      'Calibrated Hydraulic Torque Verification',
-      'Leak Test Witnessing',
-      'Signed Final Inspection Certificates'
+      'PLIDCO Clamp Split Sleeve',
+      'MAOP 1500 Psi',
+      'Emergency Stock Supply'
     ],
     image_url:
       'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1000&q=80',
@@ -234,41 +234,109 @@ export const fallbackProjects = [
   },
   {
     id: 5,
-    title: 'Cooling Water Chemical Dosing System Upgrade',
-    client_sector: 'Power Generation',
-    service_type: 'Chemical Injection Pumps',
-    location: 'West Java Power Plant',
+    title: 'PLIDCO Bellied Split Sleeve & Ring Supply - TGI',
+    client_sector: 'Oil & Gas',
+    service_type: 'Clamp Supply',
+    location: 'Jambi, Pekanbaru, Batam',
     year: '2024',
     summary:
-      'Supply of mechanical diaphragm metering pumps for biocide, scale inhibitor, and oxygen scavenger dosing across turbine cooling water circuits.',
+      'Supply PLIDCO Clamp Bellied Split+Sleeve and Clamp+Ring 28", MAOP 1500 Psi, for emergency stock pipe clamp maintenance - PT. Transportasi Gas Indonesia (TGI).',
     deliverables: [
-      'Duplex Mechanical Diaphragm Pumps',
-      '4-20mA Automated Stroke Controllers',
-      'PVDF Corrosion-Resistant Wetted Ends',
-      'Site Calibration & Operator Training'
+      'Bellied Split Sleeve',
+      'Clamp Ring',
+      'MAOP 1500 Psi'
     ],
     image_url:
       'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=80',
-    is_featured: false
+    is_featured: true
   },
   {
     id: 6,
-    title: 'Custom Valve Bonnet Encapsulation Box Engineering',
-    client_sector: 'Water & Industrial',
-    service_type: 'Repair Clamp Supply',
-    location: 'Gresik Industrial Estate',
+    title: 'PLIDCO Repair Ring Supply - ExxonMobil Cepu',
+    client_sector: 'Oil & Gas',
+    service_type: 'Clamp Supply',
+    location: 'Bojonegoro',
     year: '2025',
     summary:
-      'Field measurement, custom engineering, fabrication, and installation inspection of a split encapsulation box on a 12-inch high-pressure header valve.',
+      'Supply PLIDCO Clamp Repair Ring 2", 3", 4", 6", 8", 10", 12", 14", 16", 18", 20", 24", and 26" for emergency stock pipe clamp maintenance - ExxonMobil Cepu Limited.',
     deliverables: [
-      'On-Site Dimensional Survey',
-      'Custom Split Encapsulation Enclosure',
-      'Pressure Test Certificate',
-      'Installation Guidance & Handover'
+      'Repair Ring Sizes 2" to 26"',
+      'Emergency Stock Supply',
+      'ExxonMobil Cepu Limited'
     ],
     image_url:
       'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80',
-    is_featured: false
+    is_featured: true
+  },
+  {
+    id: 7,
+    title: 'TEXSTEAM 5001 Chemical Injection Pump Supply - PERTAGAS',
+    client_sector: 'Oil & Gas',
+    service_type: 'Chemical Injection Pumps',
+    location: 'West Java',
+    year: '2023',
+    summary:
+      'Supply TEXSTEAM Chemical Injection Pump 5001 series with spare parts for PERTAGAS.',
+    deliverables: ['TEXSTEAM 5001 Series', 'Complete Spare Parts Package'],
+    image_url:
+      'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1000&q=80',
+    is_featured: true
+  },
+  {
+    id: 8,
+    title: 'TEXSTEAM 4300 & 5000 Pump Supply - EMP Group',
+    client_sector: 'Oil & Gas',
+    service_type: 'Chemical Injection Pumps',
+    location: 'Pulau Padang, Riau',
+    year: '2024',
+    summary:
+      'Supply TEXSTEAM Chemical Injection Pump 4300 and 5000 series for PT. Imbang Tata Alam (EMP Group).',
+    deliverables: ['TEXSTEAM 4300 Series', 'TEXSTEAM 5000 Series'],
+    image_url:
+      'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1000&q=80',
+    is_featured: true
+  },
+  {
+    id: 9,
+    title: 'TEXSTEAM Spare Parts Supply - PHEONWJ',
+    client_sector: 'Oil & Gas',
+    service_type: 'Chemical Injection Pumps',
+    location: 'Jakarta',
+    year: '2025',
+    summary:
+      'Supply TEXSTEAM spare parts for 3700, 4300, and 5000 series for PHEONWJ.',
+    deliverables: ['3700 Series Spare Parts', '4300 Series Spare Parts', '5000 Series Spare Parts'],
+    image_url:
+      'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1000&q=80',
+    is_featured: true
+  },
+  {
+    id: 10,
+    title: 'PLIDCO Split Sleeve Supply - Medco Power',
+    client_sector: 'Power Generation',
+    service_type: 'Clamp Supply',
+    location: 'Tenayan Raya, Pekanbaru',
+    year: '2023',
+    summary:
+      'Supply PLIDCO Clamp Split Sleeve 12", MAOP 1500 Psi for PT. Medco Power Indonesia (PLTGU Riau 275 MW).',
+    deliverables: ['PLIDCO Clamp Split Sleeve 12"', 'MAOP 1500 Psi'],
+    image_url:
+      'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=80',
+    is_featured: true
+  },
+  {
+    id: 11,
+    title: 'Hydraulic Torque Wrench Rental - PAXOCEAN',
+    client_sector: 'Shipyard',
+    service_type: 'Rental',
+    location: 'Batam, Kepulauan Riau',
+    year: '2023 ~ Present',
+    summary:
+      'Rental hydraulic torque wrench for shipyard builder - PAXOCEAN Group.',
+    deliverables: ['Hydraulic Torque Wrench Rental', 'Shipyard Technical Support'],
+    image_url:
+      'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80',
+    is_featured: true
   }
 ];
 

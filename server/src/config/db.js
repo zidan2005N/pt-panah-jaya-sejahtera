@@ -87,7 +87,7 @@ export async function ensureTablesAndSeed() {
         client_sector VARCHAR(120) NOT NULL,
         service_type VARCHAR(120) NOT NULL,
         location VARCHAR(150) NOT NULL,
-        year VARCHAR(10) NOT NULL,
+        year VARCHAR(30) NOT NULL,
         summary TEXT NOT NULL,
         deliverables JSON DEFAULT NULL,
         image_url VARCHAR(500) DEFAULT NULL,
@@ -97,6 +97,8 @@ export async function ensureTablesAndSeed() {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
+
+    await conn.query('ALTER TABLE projects MODIFY COLUMN year VARCHAR(30) NOT NULL');
 
     await conn.query(`
       CREATE TABLE IF NOT EXISTS downloads (
@@ -187,6 +189,17 @@ export async function ensureTablesAndSeed() {
       console.log(`✅ Auto-seeded MySQL database "${resolved.database}".`);
     } else {
       // Sync revisions for existing MySQL databases (Railway / local)
+      await conn.query('DELETE FROM projects');
+      for (const pj of fallbackProjects) {
+        await conn.query(
+          `INSERT INTO projects (title, client_sector, service_type, location, year, summary, deliverables, image_url, is_featured)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            pj.title, pj.client_sector, pj.service_type, pj.location, pj.year, pj.summary,
+            JSON.stringify(pj.deliverables), pj.image_url, pj.is_featured ? 1 : 0
+          ]
+        );
+      }
       const firstProject = fallbackProjects.find((project) => project.id === 1);
       if (firstProject) {
         await conn.query(
