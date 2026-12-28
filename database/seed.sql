@@ -61,7 +61,7 @@ INSERT INTO products (
   '["Corrosion & scale inhibitor injection", "Methanol & glycol hydrate control", "Gas odorization & biocide dosing", "Offshore & remote wellhead skids"]',
   '["Gas/air-driven pneumatic & electric drives", "Adjustable stroke & variable injection rate", "316SS & corrosion-resistant wetted trims", "Official Dresser Utility / Texsteam™ Guide PDF"]',
   '/images/texsteam-logo-hd.png',
-  '["/images/texsteam-logo-hd.png", "/images/texsteam-pump-1.jpg", "/images/texsteam-pump-2.jpg", "/images/texsteam-pump-3.jpg", "/images/texsteam-pump-4.jpg", "/images/texsteam-pump-5.jpg"]',
+  '["/images/texsteam-logo-hd.png", "/images/texsteam-pump-1.jpg", "/images/texsteam-pump-2.jpg", "/images/texsteam-pump-3.jpg", "/images/texsteam-pump-4.jpg", "/images/texsteam-pump-5.jpg", "/images/texsteam-pump-6.jpg", "/images/texsteam-pump-7.jpg", "/images/texsteam-pump-8.jpg", "/images/texsteam-pump-9.jpg", "/images/texsteam-pump-10.jpg", "/images/texsteam-pump-11.jpg", "/images/texsteam-pump-12.jpg", "/images/texsteam-pump-13.jpg", "/images/texsteam-pump-14.jpg"]',
   'https://www.dresserutility.com/wp-content/uploads/NGS-IPG-0001.pdf',
   TRUE
 ),

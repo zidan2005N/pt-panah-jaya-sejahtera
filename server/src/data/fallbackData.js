@@ -104,7 +104,16 @@ export const fallbackProducts = [
       '/images/texsteam-pump-2.jpg',
       '/images/texsteam-pump-3.jpg',
       '/images/texsteam-pump-4.jpg',
-      '/images/texsteam-pump-5.jpg'
+      '/images/texsteam-pump-5.jpg',
+      '/images/texsteam-pump-6.jpg',
+      '/images/texsteam-pump-7.jpg',
+      '/images/texsteam-pump-8.jpg',
+      '/images/texsteam-pump-9.jpg',
+      '/images/texsteam-pump-10.jpg',
+      '/images/texsteam-pump-11.jpg',
+      '/images/texsteam-pump-12.jpg',
+      '/images/texsteam-pump-13.jpg',
+      '/images/texsteam-pump-14.jpg'
     ],
     datasheet_url: 'https://www.dresserutility.com/wp-content/uploads/NGS-IPG-0001.pdf',
     is_featured: true
