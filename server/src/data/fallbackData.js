@@ -98,31 +98,28 @@ export const fallbackProducts = [
   {
     id: 7,
     slug: 'rental-hydraulic-torque-wrench',
-    name: 'Rental Hydraulic Torque Wrench',
+    name: 'Rental Bolting Equipment',
     category: 'Torque Wrench & ECITB',
     sub_category: 'Calibrated Bolting Equipment',
     short_description:
-      'Calibrated hydraulic torque wrench rental packages (square drive & low-profile) with hydraulic power pack, twin-line hoses, and heavy-duty sockets.',
+      'Reliable & Calibrated Bolting Equipment Rental',
     full_description:
-      'Complete calibrated hydraulic torque wrench rental solutions supporting pipeline repair clamp installation, flange bolting, and plant turnaround activities across oil & gas, petrochemical, and power facilities.',
+      'PT Panah Jaya Sejahtera maintains a comprehensive fleet of calibrated bolting equipment—including hydraulic torque wrenches, bolt tensioners, pneumatic, electric, and hand torque tools—ready to support your turnaround, maintenance, and construction projects.',
     pressure_rating: null,
     size_range: null,
     temperature_range: null,
-    standards: null,
+    standards: 'Valid Calibration Certificates',
     applications: [
-      'Pipeline repair clamp bolt tightening',
-      'High-pressure flange joint assembly',
-      'Turnaround & shutdown bolting',
-      'Offshore & onshore maintenance campaigns'
+      'Turnaround and shutdown projects',
+      'Construction and maintenance activities',
+      'Offshore and onshore operations'
     ],
     features: [
-      'Square drive & low-profile cassette wrenches',
-      'Electric / air-driven hydraulic power packs',
-      'Valid calibration certificates included',
-      'Flexible daily, weekly & project rental'
+      'Equipment Only: Fully inspected and calibrated tools accompanied by valid calibration certificates',
+      'Equipment with Certified Operators: Complete bolting execution handled by our ECITB-certified technicians and supervisors'
     ],
-    image_url: '/images/rental-hydraulic-torque-wrench.jpg',
-    gallery: ['/images/rental-hydraulic-torque-wrench.jpg'],
+    image_url: '/images/rental-bolting-1.jpg',
+    gallery: ['/images/rental-bolting-1.jpg', '/images/rental-bolting-2.jpg', '/images/rental-bolting-3.jpg', '/images/rental-bolting-4.jpg', '/images/rental-bolting-5.jpg'],
     datasheet_url: null,
     is_featured: true
   },
