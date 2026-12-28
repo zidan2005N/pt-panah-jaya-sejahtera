@@ -6,7 +6,7 @@ export const companyInfo = {
   heroTitle: 'PT. PANAH JAYA SEJAHTERA',
   heroSubtitle: 'Reliable Solutions. Stronger Operations.',
   heroDescription:
-    'Trusted Partner for Pipeline Repair Clamp Supply, Clamp Refurbishment, Installation Inspection, and Chemical Injection Pump Solutions.',
+    'Providing comprehensive solutions in the Supply of Pipeline Repair Clamps, Provision of Clamp Refurbishment, Installation and Inspection Services.',
   pillars: ['Supply', 'Service', 'Refurbishment', 'Inspection', 'Rental', 'Training'],
   email: 'sales@panahjaya.co.id',
   website: 'www.panahjaya.co.id',
@@ -31,7 +31,7 @@ export const heroHighlights = [
 export const statsMetrics = [
   { value: '24/7', label: 'Emergency Pipeline Response' },
   { value: '100+', label: 'Industrial Projects Supported' },
-  { value: '10+ Yrs', label: 'Engineering & Field Experience' },
+  { value: '20+ yrs', label: 'Engineering & Field Experience' },
   { value: 'Indonesia', label: 'Nationwide Operational Coverage' }
 ];
 

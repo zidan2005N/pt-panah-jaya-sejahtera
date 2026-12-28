@@ -115,8 +115,30 @@ export default function HomePage() {
               {language === 'id' ? 'Solusi Andal. Operasi Lebih Kuat.' : companyInfo.heroSubtitle}
             </h2>
             <p className="hero-desc">
-              {companyInfo.heroDescription} Serving Oil &amp; Gas, Petrochemical, LNG, Power Plants, Water
-              Treatment, and Industrial Facilities nationwide.
+              {language === 'id'
+                ? (
+                    <>
+                      <span>
+                        Kami menyediakan solusi lengkap untuk pemasokan Clamp Perbaikan Pipa, layanan Refurbishment Clamp, serta jasa Instalasi dan Inspeksi.
+                      </span>
+                      <span>
+                        Kami juga menyediakan paket Pompa Chemical Injection.
+                      </span>
+                      <span>
+                        Dengan bangga melayani sektor Oil &amp; Gas, Petrokimia, LNG, Pembangkitan Tenaga, Pengolahan Air, dan Industri di seluruh Indonesia. Berkomitmen pada keandalan, kualitas, dan kelancaran operasional minyak dan gas Anda.
+                      </span>
+                    </>
+                  )
+                : (
+                    <>
+                      <span>{companyInfo.heroDescription}</span>
+                      <span>Another key area is the Supply of Chemical Injection Pump Packages.</span>
+                      <span>
+                        Proudly serving the Oil &amp; Gas, Petrochemical, LNG, Power Generation, Water Treatment and Industrial sectors nationwide.
+                        Committed to reliability, quality and keeping your oil and gas operations flowing.
+                      </span>
+                    </>
+                  )}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
               <Link to="/contact" className="btn btn-primary">

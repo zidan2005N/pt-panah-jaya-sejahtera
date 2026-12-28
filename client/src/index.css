@@ -383,6 +383,18 @@ button, input, select, textarea {
   color: #cbd5e1;
   max-width: 650px;
   margin-bottom: 30px;
+  line-height: 1.65;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.hero-desc > span {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.hero-desc > span:last-child {
+  margin-bottom: 0;
 }
 
 .facility-carousel {

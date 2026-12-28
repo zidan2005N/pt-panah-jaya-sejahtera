@@ -15,7 +15,7 @@ export default function Logo({ lightText = true }) {
         }}
       >
         <img
-          src="/images/pjs-logo.jpg"
+          src="/images/pjs-logo.png"
           alt="PT. Panah Jaya Sejahtera Logo"
           style={{ height: '42px', width: 'auto', display: 'block', objectFit: 'contain' }}
         />
@@ -35,13 +35,12 @@ export default function Logo({ lightText = true }) {
         <span
           style={{
             fontSize: '10px',
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
+            letterSpacing: '0.04em',
             color: lightText ? '#94A3B8' : '#475569',
             fontWeight: 600
           }}
         >
-          PT. Panah Jaya Sejahtera
+          PT Panah Jaya Sejahtera
         </span>
       </div>
     </div>

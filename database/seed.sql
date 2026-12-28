@@ -167,7 +167,7 @@ INSERT INTO projects (
   'Bojonegoro',
   '2025',
   'Supply PLIDCO Clamp Repair Ring 2", 3", 4", 6", 8", 10", 12", 14", 16", 18", 20", 24", and 26" for emergency stock pipe clamp maintenance - ExxonMobil Cepu Limited.',
-  '["Repair Ring Sizes 2\" to 26\"", "Emergency Stock Supply", "ExxonMobil Cepu Limited"]',
+  '["Repair Ring Sizes 2 inch to 26 inch", "Emergency Stock Supply", "ExxonMobil Cepu Limited"]',
   'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80',
   TRUE
 ),
@@ -211,7 +211,7 @@ INSERT INTO projects (
   'Tenayan Raya, Pekanbaru',
   '2023',
   'Supply PLIDCO Clamp Split Sleeve 12", MAOP 1500 Psi for PT. Medco Power Indonesia (PLTGU Riau 275 MW).',
-  '["PLIDCO Clamp Split Sleeve 12\"", "MAOP 1500 Psi"]',
+  '["PLIDCO Clamp Split Sleeve 12 inch", "MAOP 1500 Psi"]',
   'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=80',
   TRUE
 ),
