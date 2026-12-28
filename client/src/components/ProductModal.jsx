@@ -39,6 +39,7 @@ export default function ProductModal({ product, onClose }) {
   const isFullPhoto = Boolean(
     currentImg &&
     (currentImg.includes('authorised-refurbishment-centre') ||
+      currentImg.includes('ecitb-training') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v2') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v3') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v4') ||
@@ -154,9 +155,6 @@ export default function ProductModal({ product, onClose }) {
         <div style={{ padding: '28px' }}>
           {images.length > 1 && (
             <div style={{ marginBottom: '22px' }}>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#F97316', marginBottom: '10px', textTransform: 'uppercase' }}>
-                Product Gallery ({images.length} Photos)
-              </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))', gap: '10px' }}>
                 {images.map((src, idx) => (
                   <button
@@ -175,7 +173,7 @@ export default function ProductModal({ product, onClose }) {
                   >
                     <img
                       src={src}
-                      alt={`${product.name} ${idx + 1}`}
+                      alt={product.name}
                       draggable="false"
                       onContextMenu={(e) => e.preventDefault()}
                       onDragStart={(e) => e.preventDefault()}

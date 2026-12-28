@@ -16,6 +16,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
   const isFullPhoto = Boolean(
     currentImg &&
     (currentImg.includes('authorised-refurbishment-centre') ||
+      currentImg.includes('ecitb-training') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v2') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v3') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v4') ||
@@ -130,22 +131,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
       />
 
       <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-        {hasGallery ? (
-          <span
-            style={{
-              background: 'rgba(7, 27, 52, 0.78)',
-              color: '#fff',
-              fontSize: '11px',
-              fontWeight: 700,
-              padding: '4px 10px',
-              borderRadius: '999px'
-            }}
-          >
-            Foto {imgIdx + 1} / {images.length}
-          </span>
-        ) : (
-          <span />
-        )}
+        <span />
       </div>
 
       {hasGallery && (

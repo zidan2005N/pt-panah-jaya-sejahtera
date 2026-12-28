@@ -129,31 +129,32 @@ export const fallbackProducts = [
   {
     id: 8,
     slug: 'ecitb-mechanical-joint-integrity-technician',
-    name: 'Certified Technician Approved ECITB (Mechanical Joint Integrity Level 1 & Level 3)',
+    name: 'ECITB-Standard Training & Technical Testing (MJI / TMJI)',
     category: 'Torque Wrench & ECITB',
-    sub_category: 'ECITB MJI Level 1 & Level 3',
+    sub_category: 'ECITB Global MJI / TMJI',
     short_description:
-      'ECITB-approved Mechanical Joint Integrity (MJI) Level 1 & Level 3 technicians for controlled bolting, clamp installation, and joint integrity assurance.',
+      'Elevate your workforce competence and ensure leak-free operations with our comprehensive Mechanical Joint Integrity (MJI) training and certification programs. Aligned with international ECITB Global standards, our courses cover theoretical principles, hands-on practical training, and technical testing (Stage 1 to Stage 3) across Indonesia.',
     full_description:
-      'Deploy certified, field-experienced technicians holding ECITB Mechanical Joint Integrity (MJI) Level 1 and Level 3 approvals to execute, supervise, and verify leak-free flange and pipeline clamp installations.',
+      'Elevate your workforce competence and ensure leak-free operations with our comprehensive Mechanical Joint Integrity (MJI) training and certification programs. Aligned with international ECITB Global standards, our courses cover theoretical principles, hands-on practical training, and technical testing (Stage 1 to Stage 3) across Indonesia.',
     pressure_rating: null,
     size_range: null,
     temperature_range: null,
-    standards: null,
+    standards: 'ECITB Global MJI / TMJI',
     applications: [
-      'ECITB MJI Level 1 controlled bolting execution',
-      'ECITB MJI Level 3 inspection & supervision',
-      'Clamp fit-up & bolt torque verification',
-      'Joint integrity QA/QC & handover documentation'
+      'Theoretical principles and hands-on practical training',
+      'Technical testing from Stage 1 to Stage 3',
+      'Mechanical joint integrity training across Indonesia'
     ],
     features: [
-      'ECITB approved MJI Level 1 & Level 3 personnel',
-      'Torque & tensioning procedure compliance',
-      'Full traceability & joint completion records',
-      'Available for onshore & offshore mobilization'
+      'MJI-01: Mechanical Joint Integrity First Principles',
+      'MJI-10 / TMJI 10: Hand Torqued Flange Bolted Connections',
+      'MJI-11 / TMJI 11: Hand Torqued Clamp Connectors',
+      'MJI-18 / TMJI 18: Hydraulically Tensioned Bolted Connections',
+      'MJI-19 / TMJI 19: Hydraulically Torqued Bolted Connections',
+      'MJI-20 / TMJI 20: Hydraulically Torqued Clamp Connectors'
     ],
-    image_url: '/images/ecitb-mechanical-joint-integrity.jpg',
-    gallery: ['/images/ecitb-mechanical-joint-integrity.jpg'],
+    image_url: '/images/ecitb-training-1.jpg',
+    gallery: ['/images/ecitb-training-1.jpg', '/images/ecitb-training-2.jpg', '/images/ecitb-training-3.jpg'],
     datasheet_url: null,
     is_featured: true
   }
