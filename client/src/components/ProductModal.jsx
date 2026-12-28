@@ -10,6 +10,7 @@ export default function ProductModal({ product, onClose }) {
         ? [product.image_url]
         : [];
   const [activeIdx, setActiveIdx] = useState(0);
+  const hasGallery = images.length > 1;
 
   useEffect(() => {
     setActiveIdx(0);
@@ -35,7 +36,7 @@ export default function ProductModal({ product, onClose }) {
   if (!product) return null;
 
   const currentImg = images[activeIdx] || product.image_url;
-  const isLogoImage = Boolean(currentImg && (currentImg.includes('logo') || currentImg.includes('texsteam')));
+  const isLogoImage = Boolean(!hasGallery && currentImg && (currentImg.includes('logo') || currentImg.includes('texsteam')));
   const isFullPhoto = Boolean(
     currentImg &&
     (currentImg.includes('authorised-refurbishment-centre') ||

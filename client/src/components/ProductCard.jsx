@@ -12,7 +12,8 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
   const [imgIdx, setImgIdx] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const currentImg = images[imgIdx] || product.image_url;
-  const isLogoImage = Boolean(currentImg && (currentImg.includes('logo') || currentImg.includes('texsteam')));
+  const hasGallery = images.length > 1;
+  const isLogoImage = Boolean(!hasGallery && currentImg && (currentImg.includes('logo') || currentImg.includes('texsteam')));
   const isFullPhoto = Boolean(
     currentImg &&
     (currentImg.includes('authorised-refurbishment-centre') ||
@@ -22,7 +23,6 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
       currentImg.includes('plidco-authorised-refurbishment-exterior-v4') ||
       currentImg.includes('about-plidco-facility'))
   );
-  const hasGallery = images.length > 1;
 
   useEffect(() => {
     if (!hasGallery || isHovered) return undefined;
@@ -114,7 +114,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
             inset: 0,
             width: '100%',
             height: '100%',
-            objectFit: isFullPhoto || !hasGallery ? 'contain' : 'cover',
+            objectFit: isFullPhoto || currentImg.includes('logo') || currentImg.includes('texsteam') ? 'contain' : 'cover',
             opacity: idx === imgIdx ? 1 : 0,
             transition: 'opacity 0.55s ease',
             pointerEvents: 'none'
