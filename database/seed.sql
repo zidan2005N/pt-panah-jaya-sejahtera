@@ -43,7 +43,7 @@ INSERT INTO products (
   '["Clamp refurbishment spare parts", "Elastomer seal kit replacement", "Subsea & sour service bolting", "Pipe support & reinforcement saddles"]',
   '["Viton or other elastomer molded seals", "Xylan / PTFE coated fasteners", "Traceable heat numbers & MTC", "Fast emergency fabrication turnaround"]',
   '/images/refurbishment-1.jpg',
-  '["/images/refurbishment-1.jpg", "/images/refurbishment-2.jpg", "/images/refurbishment-3.jpg", "/images/refurbishment-4.jpg", "/images/refurbishment-5.jpg", "/images/refurbishment-6.jpg", "/images/refurbishment-7.jpg", "/images/refurbishment-8.jpg"]',
+  '["/images/refurbishment-cover.jpg", "/images/refurbishment-1.jpg", "/images/refurbishment-2.jpg", "/images/refurbishment-3.jpg", "/images/refurbishment-4.jpg", "/images/refurbishment-5.jpg", "/images/refurbishment-6.jpg", "/images/refurbishment-7.jpg", "/images/refurbishment-8.jpg"]',
   NULL,
   TRUE
 ),
@@ -224,6 +224,17 @@ INSERT INTO projects (
   'Rental hydraulic torque wrench for shipyard builder - PAXOCEAN Group.',
   '["Hydraulic Torque Wrench Rental", "Shipyard Technical Support"]',
   'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80',
+  TRUE
+),
+(
+  'ECITB-Standard Training & Technical Testing (MJI / TMJI)',
+  'Training',
+  'ECITB',
+  'Batam, Kepulauan Riau',
+  '2023 ~ Present',
+  'Personnel and group ECITB-standard MJI / TMJI training for PAXOCEAN, WASCO, GLOBALINDO, MCDERMOTT, SANPIO, and TGI.',
+  '["PAXOCEAN", "WASCO", "GLOBALINDO", "MCDERMOTT", "SANPIO", "TGI"]',
+  '/images/ecitb-project-training.jpg',
   TRUE
 );
 

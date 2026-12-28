@@ -5,7 +5,7 @@ import { api } from '../api/client';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
 
-const sectors = ['All', 'Oil & Gas', 'Petrochemical', 'LNG Facilities', 'Power Generation', 'Shipyard', 'Water & Industrial'];
+const sectors = ['All', 'Oil & Gas', 'Petrochemical', 'LNG Facilities', 'Power Generation', 'Shipyard', 'Water & Industrial', 'Training'];
 
 export default function ProjectsPage() {
   const { language } = useLanguage();
@@ -61,6 +61,19 @@ export default function ProjectsPage() {
             <div className="grid-2">
               {projects.map((proj) => (
                 <div key={proj.id} className="card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                  {proj.image_url && (
+                    <img
+                      src={proj.image_url}
+                      alt={proj.title}
+                      style={{
+                        width: '100%',
+                        height: '220px',
+                        objectFit: 'cover',
+                        display: 'block',
+                        borderBottom: '1px solid var(--border-color)'
+                      }}
+                    />
+                  )}
                   <div style={{ padding: '26px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
                       <span className="badge badge-orange">{proj.client_sector}</span>

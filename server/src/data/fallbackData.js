@@ -68,6 +68,7 @@ export const fallbackProducts = [
     ],
     image_url: '/images/refurbishment-1.jpg',
     gallery: [
+      '/images/refurbishment-cover.jpg',
       '/images/refurbishment-1.jpg',
       '/images/refurbishment-2.jpg',
       '/images/refurbishment-3.jpg',
@@ -366,6 +367,26 @@ export const fallbackProjects = [
     deliverables: ['Hydraulic Torque Wrench Rental', 'Shipyard Technical Support'],
     image_url:
       'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80',
+    is_featured: true
+  },
+  {
+    id: 12,
+    title: 'ECITB-Standard Training & Technical Testing (MJI / TMJI)',
+    client_sector: 'Training',
+    service_type: 'ECITB',
+    location: 'Batam, Kepulauan Riau',
+    year: '2023 ~ Present',
+    summary:
+      'Personnel and group ECITB-standard MJI / TMJI training for PAXOCEAN, WASCO, GLOBALINDO, MCDERMOTT, SANPIO, and TGI.',
+    deliverables: [
+      'PAXOCEAN',
+      'WASCO',
+      'GLOBALINDO',
+      'MCDERMOTT',
+      'SANPIO',
+      'TGI'
+    ],
+    image_url: '/images/ecitb-project-training.jpg',
     is_featured: true
   }
 ];
