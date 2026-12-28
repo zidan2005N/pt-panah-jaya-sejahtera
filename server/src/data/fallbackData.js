@@ -28,8 +28,15 @@ export const fallbackProducts = [
       'High-tensile B7/L7 stud bolts with PTFE coating',
       'Hydrostatically tested & full MTR documentation'
     ],
-    image_url: '/images/emergency-pipeline-clamp.jpg',
-    gallery: ['/images/emergency-pipeline-clamp.jpg'],
+    image_url: '/images/emergency-clamp-1.jpg',
+    gallery: [
+      '/images/emergency-clamp-1.jpg',
+      '/images/emergency-clamp-2.jpg',
+      '/images/emergency-clamp-3.jpg',
+      '/images/emergency-clamp-4.jpg',
+      '/images/emergency-clamp-5.jpg',
+      '/images/emergency-clamp-6.jpg'
+    ],
     datasheet_url: null,
     is_featured: true
   },
@@ -91,7 +98,14 @@ export const fallbackProducts = [
       'Official Dresser Utility / Texsteam™ Guide PDF'
     ],
     image_url: '/images/texsteam-logo-hd.png',
-    gallery: null,
+    gallery: [
+      '/images/texsteam-logo-hd.png',
+      '/images/texsteam-pump-1.jpg',
+      '/images/texsteam-pump-2.jpg',
+      '/images/texsteam-pump-3.jpg',
+      '/images/texsteam-pump-4.jpg',
+      '/images/texsteam-pump-5.jpg'
+    ],
     datasheet_url: 'https://www.dresserutility.com/wp-content/uploads/NGS-IPG-0001.pdf',
     is_featured: true
   },

@@ -24,8 +24,8 @@ INSERT INTO products (
   NULL,
   '["Pinhole leaks & corrosion defects", "Circumferential crack containment", "Offshore & onshore live pipelines", "Emergency turnaround repair"]',
   '["Hinged or two-piece bolted split design", "Viton or other elastomer seals", "High-tensile B7/L7 stud bolts with PTFE coating", "Hydrostatically tested & full MTR documentation"]',
-  '/images/emergency-pipeline-clamp.jpg',
-  '["/images/emergency-pipeline-clamp.jpg"]',
+  '/images/emergency-clamp-1.jpg',
+  '["/images/emergency-clamp-1.jpg", "/images/emergency-clamp-2.jpg", "/images/emergency-clamp-3.jpg", "/images/emergency-clamp-4.jpg", "/images/emergency-clamp-5.jpg", "/images/emergency-clamp-6.jpg"]',
   NULL,
   TRUE
 ),
@@ -61,7 +61,7 @@ INSERT INTO products (
   '["Corrosion & scale inhibitor injection", "Methanol & glycol hydrate control", "Gas odorization & biocide dosing", "Offshore & remote wellhead skids"]',
   '["Gas/air-driven pneumatic & electric drives", "Adjustable stroke & variable injection rate", "316SS & corrosion-resistant wetted trims", "Official Dresser Utility / Texsteam™ Guide PDF"]',
   '/images/texsteam-logo-hd.png',
-  NULL,
+  '["/images/texsteam-logo-hd.png", "/images/texsteam-pump-1.jpg", "/images/texsteam-pump-2.jpg", "/images/texsteam-pump-3.jpg", "/images/texsteam-pump-4.jpg", "/images/texsteam-pump-5.jpg"]',
   'https://www.dresserutility.com/wp-content/uploads/NGS-IPG-0001.pdf',
   TRUE
 ),
