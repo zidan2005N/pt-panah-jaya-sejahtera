@@ -3,7 +3,7 @@ export const companyInfo = {
   shortName: 'PJS',
   positioning: 'Trusted Partner in Pipeline Integrity, Chemical Injection & Mechanical Joint Solutions',
   tagline: 'Reliable Solutions. Stronger Operations.',
-  heroTitle: 'PT. PANAH JAYA SEJAHTERA',
+  heroTitle: 'PT. Panah Jaya Sejahtera',
   heroSubtitle: 'Reliable Solutions. Stronger Operations.',
   heroDescription:
     'Providing comprehensive solutions in the Supply of Pipeline Repair Clamps, Provision of Clamp Refurbishment, Installation and Inspection Services.',

@@ -30,7 +30,7 @@ export default function Logo({ lightText = true }) {
             color: lightText ? '#FFFFFF' : '#0E2344'
           }}
         >
-          PANAH <span style={{ color: '#F97316' }}>JAYA</span>
+          Panah <span style={{ color: '#F97316' }}>Jaya</span>
         </span>
         <span
           style={{
