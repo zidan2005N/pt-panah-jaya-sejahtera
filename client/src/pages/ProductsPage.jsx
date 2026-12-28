@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Search, Database } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { api } from '../api/client';
 import ProductModal from '../components/ProductModal';
 import ProductCard from '../components/ProductCard';
@@ -24,7 +24,6 @@ export default function ProductsPage() {
   const [category, setCategory] = useState(initialCategory);
   const [searchTerm, setSearchTerm] = useState('');
   const [products, setProducts] = useState([]);
-  const [dataSource, setDataSource] = useState('');
   const [loading, setLoading] = useState(true);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
@@ -43,7 +42,6 @@ export default function ProductsPage() {
       .getProducts(params)
       .then((res) => {
         setProducts(res.data || []);
-        setDataSource(res.source || '');
       })
       .finally(() => setLoading(false));
   }, [category, searchTerm]);
@@ -123,15 +121,6 @@ export default function ProductsPage() {
               />
             </div>
           </div>
-
-          {dataSource && (
-            <div style={{ marginBottom: '20px', fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Database size={14} color={dataSource === 'mysql' ? '#10b981' : '#F97316'} />
-              <span>
-                {language === 'id' ? 'Sumber katalog' : 'Catalog source'}: <strong>{dataSource === 'mysql' ? 'MySQL Database (Live)' : 'Local Preview Fallback'}</strong>
-              </span>
-            </div>
-          )}
 
           {loading ? (
             <div style={{ textAlign: 'center', padding: '60px', color: 'var(--text-muted)' }}>
