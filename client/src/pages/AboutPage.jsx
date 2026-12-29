@@ -28,9 +28,9 @@ export default function AboutPage() {
     },
     {
       number: '03',
-      title: 'Hydraulic Torque Wrench Rental',
+      title: 'Rental Bolting Equipment',
       items: [
-        'Hydraulic torque wrench rental and certified technician approved ECITB',
+        'Rental Bolting Equipment and certified technician approved ECITB',
         'Flange and mechanical joint integrity services',
         'Industrial maintenance support'
       ]

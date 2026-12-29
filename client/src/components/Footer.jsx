@@ -64,7 +64,7 @@ export default function Footer() {
               <li><Link to="/services#clamp-refurbishment">Clamp Refurbishment</Link></li>
               <li><Link to="/services#installation-inspection">Installation Inspection</Link></li>
               <li><Link to="/products?category=Chemical+Injection+Pumps">Chemical Injection Pumps</Link></li>
-              <li><Link to="/products?category=Torque+Wrench+%26+ECITB">Hydraulic Torque Wrench &amp; ECITB</Link></li>
+              <li><Link to="/products?category=Torque+Wrench+%26+ECITB">Rental Bolting Equipment &amp; ECITB Approved Provider.</Link></li>
             </ul>
           </div>
 

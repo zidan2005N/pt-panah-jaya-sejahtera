@@ -51,8 +51,8 @@ const coreSolutions = [
   },
   {
     number: '03',
-    title: 'Hydraulic Torque Wrench Rental',
-    items: ['Hydraulic torque wrench rental', 'Equipment for controlled bolting', 'Industrial maintenance support']
+    title: 'Rental Bolting Equipment',
+    items: ['Rental Bolting Equipment', 'Equipment for controlled bolting', 'Industrial maintenance support']
   },
   {
     number: '04',
