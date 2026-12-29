@@ -106,7 +106,7 @@ export default function AdminPage() {
                 <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                   {mysqlConnected
                     ? 'All RFQs, products, projects, and download counters are persisted in MySQL.'
-                    : `Start MySQL (e.g. Laragon) and run "npm run db:init" to activate persistent MySQL storage. (${health?.mysql?.error || ''})`}
+                    : `Check that the MySQL service is running and its connection variables are configured, then refresh. (${health?.mysql?.error || ''})`}
                 </div>
               </div>
             </div>

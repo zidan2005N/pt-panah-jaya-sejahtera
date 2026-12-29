@@ -55,3 +55,5 @@ DB_PASSWORD=
 DB_NAME=pjs_website
 CORS_ORIGIN=http://localhost:5173
 ```
+
+On Railway, reference the MySQL service variables (`MYSQL_URL` or `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`, and `MYSQLDATABASE`). Public-key retrieval for MySQL authentication is enabled only for Railway's private `.railway.internal` hosts, whose service traffic is encrypted by Railway; public database hosts should use TLS or a trusted server public key.

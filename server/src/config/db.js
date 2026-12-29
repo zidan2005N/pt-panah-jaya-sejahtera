@@ -31,9 +31,12 @@ function resolveDbConfig() {
 }
 
 const resolved = resolveDbConfig();
+const usesRailwayPrivateNetwork = /\.railway\.internal$/i.test(resolved.host);
 
 export const pool = mysql.createPool({
   ...resolved,
+  // Railway private service traffic is encrypted by its WireGuard network.
+  allowPublicKeyRetrieval: usesRailwayPrivateNetwork,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
