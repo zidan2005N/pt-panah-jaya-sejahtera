@@ -7,6 +7,7 @@ import ProductCard from '../components/ProductCard';
 import PlidcoPartnerBanner from '../components/PlidcoPartnerBanner';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
+import { productCategoryDisplayNames } from '../data/siteContent';
 
 const categories = [
   'All',
@@ -94,8 +95,8 @@ export default function ProductsPage() {
                   style={{ padding: '9px 16px', fontSize: '13px' }}
                 >
                   {language === 'id'
-                    ? ({ All: 'Semua', 'Repair Clamps': 'Repair Clamp', 'Chemical Injection Pumps': 'Pompa Chemical Injection', 'Torque Wrench & ECITB': 'Torque Wrench & ECITB' }[cat])
-                    : cat}
+                    ? ({ All: 'Semua', 'Repair Clamps': 'Repair Clamp', 'Chemical Injection Pumps': 'Pompa Chemical Injection', ...productCategoryDisplayNames }[cat] || cat)
+                    : productCategoryDisplayNames[cat] || cat}
                 </button>
               ))}
             </div>

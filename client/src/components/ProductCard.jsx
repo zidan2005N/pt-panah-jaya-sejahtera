@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { productCategoryDisplayNames } from '../data/siteContent';
 
 export default function ProductCard({ product, onSelect, showDetails = false }) {
+  const categoryDisplayName = productCategoryDisplayNames[product.category] || product.category;
   const images =
     Array.isArray(product.gallery) && product.gallery.length > 0
       ? product.gallery
@@ -69,7 +71,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
         <span className="badge" style={{ background: '#F97316', color: '#fff' }}>
-          {product.category}
+          {categoryDisplayName}
         </span>
         {product.sub_category && (
           <span style={{ fontSize: '11px', color: '#475569', fontWeight: 700 }}>{product.sub_category}</span>
@@ -191,7 +193,7 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
 
       <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '8px' }}>
         <span className="badge" style={{ background: '#F97316', color: '#fff' }}>
-          {product.category}
+          {categoryDisplayName}
         </span>
         {hasGallery ? (
           <div style={{ display: 'flex', gap: '5px' }} onClick={(e) => e.stopPropagation()}>

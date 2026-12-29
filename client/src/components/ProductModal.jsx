@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X, CheckCircle2, ArrowRight, FileText } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { productCategoryDisplayNames } from '../data/siteContent';
 
 export default function ProductModal({ product, onClose }) {
   const images =
@@ -147,7 +148,8 @@ export default function ProductModal({ product, onClose }) {
             }
           >
             <span className="badge badge-orange" style={{ marginBottom: '8px', background: '#F97316', color: '#fff' }}>
-              {product.category} {product.sub_category ? `• ${product.sub_category}` : ''}
+              {productCategoryDisplayNames[product.category] || product.category}
+              {product.sub_category ? ` • ${product.sub_category}` : ''}
             </span>
             <h2 style={{ fontSize: '26px', fontWeight: 800 }}>{product.name}</h2>
           </div>

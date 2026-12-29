@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ChevronDown, Menu, X, Sun, Moon, Mail, Phone, ShieldCheck } from 'lucide-react';
 import Logo from './Logo';
-import { companyInfo } from '../data/siteContent';
+import { companyInfo, productCategoryDisplayNames } from '../data/siteContent';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Navbar({ theme, toggleTheme }) {
@@ -71,7 +71,7 @@ export default function Navbar({ theme, toggleTheme }) {
                 <span>Texsteam™, diaphragm &amp; plunger pumps</span>
               </Link>
               <Link to="/products?category=Torque+Wrench+%26+ECITB" className="dropdown-link">
-                <strong>Rental &amp; ECITB</strong>
+                <strong>{productCategoryDisplayNames['Torque Wrench & ECITB']}</strong>
                 <span>Rental Bolting Equipment &amp; ECITB Approved Provider.</span>
               </Link>
             </div>

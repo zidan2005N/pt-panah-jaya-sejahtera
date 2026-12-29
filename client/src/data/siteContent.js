@@ -19,6 +19,10 @@ export const companyInfo = {
     'Gedung Bangun Tjipta Lt. 3B\nJalan Gatot Subroto No. 54\nJakarta Pusat 10260, Indonesia\nTel: 021-5708833 | Fax: 021-5708834'
 };
 
+export const productCategoryDisplayNames = {
+  'Torque Wrench & ECITB': 'Rental & Ecitb'
+};
+
 export const heroHighlights = [
   'Fast Response (24/7 Emergency Support)',
   'Certified Quality & Material Traceability',

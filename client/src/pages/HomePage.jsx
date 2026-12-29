@@ -26,7 +26,8 @@ import {
   industriesServed,
   detailedServices,
   executionFlow,
-  whyChoosePjs
+  whyChoosePjs,
+  productCategoryDisplayNames
 } from '../data/siteContent';
 import ProductModal from '../components/ProductModal';
 import ProductCard from '../components/ProductCard';
@@ -423,7 +424,7 @@ export default function HomePage() {
                 className={activeCategory === cat ? 'btn btn-primary' : 'btn btn-outline'}
                 style={{ padding: '9px 18px', fontSize: '13px' }}
               >
-                {cat}
+                {productCategoryDisplayNames[cat] || cat}
               </button>
             ))}
           </div>
