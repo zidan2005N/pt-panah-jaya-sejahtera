@@ -66,8 +66,10 @@ export const fallbackProducts = [
       'Traceable heat numbers & MTC',
       'Fast emergency fabrication turnaround'
     ],
-    image_url: '/images/refurbishment-1.jpg',
+    image_url: '/images/plidco-authorised-refurbishment-certificate.png',
     gallery: [
+      '/images/plidco-authorised-refurbishment-certificate.png',
+      '/images/plidco-authorised-refurbishment-team.png',
       '/images/refurbishment-cover.jpg',
       '/images/refurbishment-1.jpg',
       '/images/refurbishment-2.jpg',

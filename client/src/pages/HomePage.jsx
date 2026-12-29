@@ -536,11 +536,6 @@ export default function HomePage() {
             <div className="grid-3">
               {projects.map((proj) => (
                 <div key={proj.id} className="card" style={{ overflow: 'hidden' }}>
-                  <img
-                    src={proj.image_url}
-                    alt={proj.title}
-                    style={{ width: '100%', height: '200px', objectFit: 'cover' }}
-                  />
                   <div style={{ padding: '22px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', gap: '8px' }}>
                       <span className="badge badge-orange">{proj.client_sector}</span>

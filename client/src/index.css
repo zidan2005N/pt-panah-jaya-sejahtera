@@ -678,6 +678,25 @@ button, input, select, textarea {
   .nav-cta-desktop {
     display: none;
   }
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-layout > * {
+    min-width: 0;
+  }
+  .hero-highlights-panel {
+    min-width: 0;
+  }
+  .hero-highlights-panel h3 {
+    overflow-wrap: anywhere;
+  }
+  .navbar-inner {
+    height: 68px;
+    gap: 8px;
+  }
+  .navbar-actions {
+    gap: 6px !important;
+  }
   .mobile-toggle {
     display: inline-flex;
   }
@@ -692,12 +711,105 @@ button, input, select, textarea {
   .top-bar {
     display: none;
   }
+  .hero-section {
+    min-height: auto;
+    padding: 64px 0;
+  }
+  .hero-title {
+    font-size: clamp(28px, 8vw, 38px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .hero-desc {
+    font-size: 15px;
+    text-align: left;
+  }
   .facility-carousel {
-    height: 360px;
+    height: clamp(240px, 85vw, 360px);
   }
   .facility-slide {
     inset: 0;
     width: 100%;
     height: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-brand > div {
+    gap: 8px !important;
+  }
+  .navbar-brand img {
+    height: 34px !important;
+  }
+  .navbar-brand > div > div:first-child {
+    padding: 3px 4px !important;
+  }
+  .navbar-brand > div > div:last-child > span:first-child {
+    font-size: 15px !important;
+  }
+  .navbar-brand > div > div:last-child > span:last-child {
+    display: none;
+  }
+  .navbar-actions .language-switch button {
+    padding: 6px !important;
+  }
+  .navbar-actions .theme-toggle {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .section-pad {
+    padding: 48px 0;
+  }
+  .section-header {
+    margin-bottom: 32px;
+  }
+  .hero-highlights-panel {
+    padding: 20px;
+  }
+  .hero-highlights-panel h3 {
+    font-size: 18px !important;
+  }
+  .partner-banner {
+    padding: 18px !important;
+  }
+  .partner-banner-logos {
+    width: 100%;
+    min-width: 0;
+    gap: 8px !important;
+  }
+  .partner-banner-link {
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px 10px !important;
+  }
+  .partner-banner-logo {
+    height: 26px !important;
+    max-width: 100%;
+  }
+  .partner-resources-heading,
+  .partner-resources-logos {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .partner-resources-link {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .partner-resources-logo {
+    max-width: 100%;
+    max-height: 22px;
+    height: auto !important;
+  }
+  .partner-resources-heading {
+    overflow-wrap: anywhere;
+  }
+  .footer-grid > * {
+    min-width: 0;
+  }
+  .whatsapp-fab {
+    right: 14px;
+    bottom: 14px;
+    padding: 11px 14px;
+    font-size: 12px;
   }
 }

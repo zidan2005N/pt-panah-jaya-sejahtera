@@ -42,7 +42,7 @@ export default function Navbar({ theme, toggleTheme }) {
       </div>
 
       <div className="container navbar-inner">
-        <Link to="/" onClick={() => setMobileOpen(false)}>
+        <Link to="/" className="navbar-brand" onClick={() => setMobileOpen(false)}>
           <Logo lightText />
         </Link>
 
@@ -71,8 +71,8 @@ export default function Navbar({ theme, toggleTheme }) {
                 <span>Texsteam™, diaphragm &amp; plunger pumps</span>
               </Link>
               <Link to="/products?category=Torque+Wrench+%26+ECITB" className="dropdown-link">
-                <strong>Torque Wrench &amp; ECITB</strong>
-                <span>Hydraulic torque rental &amp; MJI Level 1 &amp; 3</span>
+                <strong>Rental &amp; ECITB</strong>
+                <span>Rental Bolting Equipment &amp; ECITB Approved Provider.</span>
               </Link>
             </div>
           </li>
@@ -116,8 +116,9 @@ export default function Navbar({ theme, toggleTheme }) {
           </li>
         </ul>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="navbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div
+            className="language-switch"
             aria-label="Language selector"
             style={{
               display: 'inline-flex',
@@ -159,6 +160,7 @@ export default function Navbar({ theme, toggleTheme }) {
           </div>
           <button
             type="button"
+            className="theme-toggle"
             onClick={toggleTheme}
             aria-label="Toggle dark/light mode"
             style={{

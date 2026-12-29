@@ -21,6 +21,8 @@ export default function ProductCard({ product, onSelect, showDetails = false }) 
       currentImg.includes('plidco-authorised-refurbishment-exterior-v2') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v3') ||
       currentImg.includes('plidco-authorised-refurbishment-exterior-v4') ||
+      currentImg.includes('plidco-authorised-refurbishment-certificate') ||
+      currentImg.includes('plidco-authorised-refurbishment-team') ||
       currentImg.includes('about-plidco-facility'))
   );
 

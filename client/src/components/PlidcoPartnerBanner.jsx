@@ -9,11 +9,12 @@ export default function PlidcoPartnerBanner({ compact = false }) {
   if (compact) {
     return (
       <div style={{ marginTop: '16px', display: 'grid', gap: '8px' }}>
-        <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#F97316' }}>
+        <div className="partner-resources-heading" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#F97316' }}>
           Official Product &amp; Refurbishment Resources
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+        <div className="partner-resources-logos" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
           <a
+            className="partner-resources-link"
             href={resourcesHref}
             target="_blank"
             rel="noopener noreferrer"
@@ -27,12 +28,14 @@ export default function PlidcoPartnerBanner({ compact = false }) {
             }}
           >
             <img
+              className="partner-resources-logo"
               src="/images/plidco-logo-hd.png"
               alt="PLIDCO®"
               style={{ height: '20px', width: 'auto', display: 'block' }}
             />
           </a>
           <a
+            className="partner-resources-link"
             href={refurbHref}
             target="_blank"
             rel="noopener noreferrer"
@@ -46,12 +49,14 @@ export default function PlidcoPartnerBanner({ compact = false }) {
             }}
           >
             <img
+              className="partner-resources-logo"
               src="/images/plidco-authorised-refurbishment.png"
               alt="PLIDCO® Authorised Refurbishment Service Centre"
               style={{ height: '20px', width: 'auto', display: 'block' }}
             />
           </a>
           <a
+            className="partner-resources-link"
             href={texsteamHref}
             target="_blank"
             rel="noopener noreferrer"
@@ -65,6 +70,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
             }}
           >
             <img
+              className="partner-resources-logo"
               src="/images/texsteam-logo-hd.png"
               alt="Texsteam Chemical Injection Pump"
               style={{ height: '22px', width: 'auto', display: 'block' }}
@@ -77,7 +83,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
 
   return (
     <div
-      className="card"
+      className="card partner-banner"
       style={{
         padding: '24px 28px',
         display: 'flex',
@@ -109,8 +115,9 @@ export default function PlidcoPartnerBanner({ compact = false }) {
         </p>
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px' }}>
+      <div className="partner-banner-logos" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px' }}>
         <a
+          className="partner-banner-link"
           href={resourcesHref}
           target="_blank"
           rel="noopener noreferrer"
@@ -128,6 +135,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
           }}
         >
           <img
+            className="partner-banner-logo"
             src="/images/plidco-logo-hd.png"
             alt="PLIDCO® Logo"
             style={{ height: '34px', width: 'auto', display: 'block' }}
@@ -136,6 +144,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
         </a>
 
         <a
+          className="partner-banner-link"
           href={refurbHref}
           target="_blank"
           rel="noopener noreferrer"
@@ -153,6 +162,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
           }}
         >
           <img
+            className="partner-banner-logo"
             src="/images/plidco-authorised-refurbishment.png"
             alt="PLIDCO® Authorised Refurbishment Service Centre"
             style={{ height: '26px', width: 'auto', maxWidth: '100%', display: 'block', objectFit: 'contain' }}
@@ -161,6 +171,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
         </a>
 
         <a
+          className="partner-banner-link"
           href={texsteamHref}
           target="_blank"
           rel="noopener noreferrer"
@@ -178,6 +189,7 @@ export default function PlidcoPartnerBanner({ compact = false }) {
           }}
         >
           <img
+            className="partner-banner-logo"
             src="/images/texsteam-logo-hd.png"
             alt="Texsteam Chemical Injection Pump"
             style={{ height: '38px', width: 'auto', display: 'block' }}
