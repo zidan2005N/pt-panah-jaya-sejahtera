@@ -54,6 +54,14 @@ DB_USER=root
 DB_PASSWORD=
 DB_NAME=pjs_website
 CORS_ORIGIN=http://localhost:5173
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-smtp-user
+SMTP_PASS=your-smtp-password
+SMTP_FROM=sales@panahjaya.co.id
 ```
 
-On Railway, reference the MySQL service variables (`MYSQL_URL` or `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`, and `MYSQLDATABASE`). Public-key retrieval for MySQL authentication is enabled only for Railway's private `.railway.internal` hosts, whose service traffic is encrypted by Railway; public database hosts should use TLS or a trusted server public key.
+RFQ submissions are emailed to `sales@panahjaya.co.id` and saved in the inquiry database. Configure the SMTP values above as backend environment variables; `SMTP_FROM` is optional and defaults to `SMTP_USER`. Keep credentials in environment variables, never in source control.
+
+On Railway, set the SMTP variables on the backend service alongside the MySQL service variables (`MYSQL_URL` or `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`, and `MYSQLDATABASE`). Public-key retrieval for MySQL authentication is enabled only for Railway's private `.railway.internal` hosts, whose service traffic is encrypted by Railway; public database hosts should use TLS or a trusted server public key.
